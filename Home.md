@@ -20,7 +20,7 @@ The results are saved to disk, plotted or printed to stdout and can be read/proc
 
 ###Download and install###
 
-There are no packages for the time being (this program is at an early development stage). Click on "[Source](http://code.google.com/p/ahkab/source/list)" and follow the instructions to check out the code. You can find the list of the dependencies in the [Install notes](http://code.google.com/p/ahkab/wiki/Install_Notes).
+There are no packages for the time being (this program is at an early development stage). Go to [ahkab on github](https://github.com/ahkab/ahkab) and follow the instructions to check out the code. You can find the list of the dependencies in the [[Install notes|Install_Notes]].
 
 ###Run standalone###
 
