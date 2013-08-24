@@ -19,7 +19,7 @@ This page gives an (incomplete) example showing how to do it. More can be found 
 
 Let's say we would like to simulate the AC characteristics and the step response of a Butterworth low pass filter, such as this:
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/library/example_circuit.jpg)
+[[/images/library/example_circuit.jpg]]
 
 This example is example 7.4 in from Hercules G. Dimopoulos, _Analog Electronic Filters: Theory, Design and Synthesis_, Springer.
 
@@ -208,9 +208,9 @@ The data can be plotted through matplotlib, for example:
 
 The previous code generates the following plots:
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/library/tran_plot.png)
+[[/images/library/tran_plot.png]]
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/library/ac_plot.png)
+[[/images/library/ac_plot.png]]
 
 It is also possible to extract attenuation in pass-band (0-2kHz) and stop-band (6.5kHz and up). 
 
@@ -245,7 +245,7 @@ You should see the following output:
     Maximum attenuation in the pass band (0-2000 Hz) is 0.351373 dB
     Minimum attenuation in the stop band (6500 Hz - Inf) is 30.2088 dB
 
-[Download the python file.](https://raw.github.com/ahkab/ahkab/wiki/script.py)
+[Download the python file.](/script.py)
 
 # Known issues
 
