@@ -1,10 +1,11 @@
 <!-- Name: OPexample -->
-#summary Examples of Operating point simulation. Down-scaling current mirror.
-#labels Featured
-# Introduction
+## Introduction
+
 This page shows the operating point simulation of some circuits.
-# A simple 1:1 current mirror
-![](https://raw.github.com/ahkab/ahkab/wiki/images/m1.png)
+
+## A simple 1:1 current mirror
+
+[[/images/m1.png]]
 
 A 1:1 current mirror (fig. 1a) is employed to provide a copy an input current Iin to a load (Iout). A good current mirror complies with a mirroring ratio - one here - has a low input resistance - a good current sink - and a high output resistance - a good current source/low dependence of Iout on the output voltage. "Good" is a qualifier that is meaningful only in relation to the rest of the circuit where the mirror is employed.
 
@@ -27,6 +28,7 @@ Therefore:
 If M1 had a W/L k times bigger than M0, then Is1 would have been proportionally bigger than Is0 and:
 
 `Iout = k * Iin`
+
 ## Netlist
     * 1-to-1 current mirror 
     m0 inc inc 0 0 nch w=10u l=3u
@@ -77,7 +79,7 @@ Notice how the two transistors have the same if and a low ir (saturation). Chann
 # A different view of the 1:1 current mirror
 Consider now the two transistors in fig. 2a.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/m2.png)
+[[/images/m2.png]]
 
 The circuit is similar to the one in fig. 1a: the two transistors again share gate, source and bulk nodes (potential) and have a separate drain node, but this time the KCL at the source node is different: the node is not set to a fixed potential.
 
@@ -97,7 +99,7 @@ The rest of the circuit - not shown - would set the actual value of if and Itot.
 # A 1:1/16th current mirror
 A down-scaling current mirror is depicted in fig. 3a.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/m3.png)
+[[/images/m3.png]]
 
 Here again, the transistors share the same bulk and gate node, and, two-by-two, they also share drain/source node.
 
