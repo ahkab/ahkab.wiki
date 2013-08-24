@@ -1,14 +1,16 @@
 <!-- Name: Another_example -->
-﻿#summary Transient analysis of a single balanced mixer
-#labels Deprecated,Outdated
 # Transient analysis of a single balanced mixer
+
 ## Introduction
+
 This is an example of simulation.
 
 ![](https://raw.github.com/ahkab/ahkab/wiki/images/mixer-sb.png)
 
 The RF source is sinusoidal with amplitude 0.2V at frf=11MHz, the local oscillator (LO) differential signal is a square wave at flo=10MHz between -5V and +5V to ensure complete switching of the MOS pair. Biasing is not shown.
+
 ## Netlist
+
     Single balance mixer
     
     vdd dd 0 type=vdc vdc=5
@@ -30,13 +32,17 @@ The RF source is sinusoidal with amplitude 0.2V at frf=11MHz, the local oscillat
     
     .op
     .tran tstop=40u tstep=1n uic=1
+
 ## Running the simulation
+
 Start ahkab with:
 
 `./ahkab.py -o mixer-sb-graph  --t-max-nr 1000 -t trap --t-fixed-step mixer-sb.spc`
 
 The simulation takes some time because we required 40e3 time steps, depending on the type of machine. The simulation time may be shorted setting `tstop` to a lower value.
+
 ## Results
+
 The following image shows the differential output voltage Vout for a short time interval.
 
 ![](https://raw.github.com/ahkab/ahkab/wiki/images/mixer-sb-vout.png)
