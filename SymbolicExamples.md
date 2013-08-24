@@ -1,6 +1,6 @@
 <!-- Name: SymbolicExamples -->
 
-# Syntax
+## Syntax
 
 A small signal symbolic analysis is requested through the .symbolic directive. Its syntax is:
 
@@ -10,11 +10,11 @@ If the source is specified, all results are differentiated with respect to the s
 
 If `ac` is set to 1, True or yes, capacitors and inductors will be taken into account. 
 
-# Examples
+## Examples
 
-## Output resistance of a degenerated MOS transistor
+### Output resistance of a degenerated MOS transistor
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/rd_symb.png)
+[[/images/rd_symb.png]]
 
 Let's say we wish to check the expression of the output resistance of the circuit in the figure above, the small signal -v2/I(v2).
 
@@ -35,7 +35,9 @@ Start ahkab with:
 
 
     ./ahkab rd.ckt
-### Results
+
+#### Results
+
     * OUTPUT RESISTANCE OF A DEGENERATED MOS TRANSISTOR
     Starting symbolic DC...
     Building symbolic MNA, N and x...  done.
@@ -65,13 +67,14 @@ The simulator solves the circuit symbolically and the differentiates the results
 
 We wish to know the transfer function between V2 and -I(V2), rearranging the results above:
 
-
     Rout = -dV2/dI[V2] = r0_M1 + R_s + gm_M1*r0_M1*R_s
-## Small-signal transfer function of various Operational amplifier configurations## = Basic scheme
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/leaky_integrator.png)
+### Small-signal transfer function of various opamp configurations
 
-### Integrator with finite gain
+[[/images/leaky_integrator.png]]
+
+#### Integrator with finite gain
+
 The ideal integrator is the configuration shown above with no R2 resistor. It has a transfer function equal to T(s) = K/s for all frequencies. Notice the infinite zero frequency gain.
 
 A real integrator will have a transfer function differing from the one above because of many factors. One of which is the finite gain of every amplifier. This goes well with the simulator as it does not like "infinite quantities".
@@ -112,7 +115,9 @@ If the amplifier has a gain equal to *e1*, then skipping to the results we get:
     	P0: 1/(-C1*R1 - C1*R1*e1)
 
 `d/dv1 Vout` is what we are interested in here: the DC gain increases proportionally to e1 and the position of the low frequency pole moves back towards DC with e1 as well.
-### Feedback resistor
+
+#### Feedback resistor
+
 If we introduce a resistor R2 shunting the capacitor, we get a low frequency amplifier, which more or less behaves like an amplifier with constant gain -R2/R1 before w = -1/(C1 R2), then the gain decreases by 20dB/decade.
 
 Netlist:
