@@ -1,1 +1,45 @@
-Welcome to the ahkab wiki!
+This project aims to develop a *SPICE-like electronic circuit simulator*. The code should be easy to read and modify, the main language is Python and it is platform-independent.
+
+###News!###
+
+ * `ahkab` can now be run stand-alone with a netlist file or _within Python scripts as a library_. This will likely become the preferred way in the future.
+
+See **[[this butterworth filter simulation|SimulatingThePythonWay]]** for an example/tentative tutorial.
+
+###Supported simulations:###
+  * Numeric:
+    * **Operating point**, with guess computation to speed up the solution. See example: [Downscaling current mirror|OPexample]
+    * **DC sweep**
+    * **Transient analysis**, available differentiation formulas: implicit Euler, trapezoidal, gear orders from 2 to 5. See for example the [Transient_simulation_example  simulation of a Colpitts Oscillator].
+    * **AC analysis**
+    * **Periodic steady state analysis** of non-autonomous circuits, _time_ _domain_ shooting and brute-force algorithms.
+  * Symbolic: 
+    * **Small signal analysis**, AC or DC, with extraction of transfer functions, DC gain, poles and zeros. Various examples [[on this page|SymbolicExamples]].
+
+The results are saved to disk, plotted or printed to stdout and can be read/processed by the most common tools (eg. [Octave](http://www.gnu.org/software/octave/), [gnuplot](http://www.gnuplot.info/), [Matlab](http://www.mathworks.com/products/matlab/), [gwave](http://www.telltronics.org/software/gwave/) and others)
+
+###Download and install###
+
+There are no packages for the time being (this program is at an early development stage). Click on "[Source](http://code.google.com/p/ahkab/source/list)" and follow the instructions to check out the code. You can find the list of the dependencies in the [Install notes](http://code.google.com/p/ahkab/wiki/Install_Notes).
+
+###Run standalone###
+
+    $ python ahkab -o graph.dat <netlist file>`
+
+See `ahkab --help` for command line switches.
+
+###Documentation###
+
+The simulator can either be run from the command line with a netlist file or included in a python script. Both possibilities will be maintained for the foreseeable future. 
+
+Refer to the [[netlist syntax page|NetlistSyntax]] for how to write the netlist files that describe the circuit. Experience with running SPICE or other commercial simulators can be useful.
+
+The latter option is shown briefly in the **[[Simulating the Python way|SimulatingThePythonWay]]** wiki page. The code comes with docstrings associated with _most_ functions, type `help(ahkab.function_name)`.
+
+###Bugs and patches###
+
+Note that _I often add new functionality at the expense of breaking stuff_. Most likely I will introduce a new feature even if that means breaking a couple of others. It should get fixed soon, but if you have a bit of time to spare, you can send me a patch. :)
+
+Does it work? Bugs? Do you have patches? Did you run some noteworthy simulation? Let me know! Feedback is very welcome, my [email address](http://tinymailto.com/5310) is available after a captcha.
+
+<g:plusone size="medium" annotation="none"></g:plusone>
