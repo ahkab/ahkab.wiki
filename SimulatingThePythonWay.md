@@ -14,6 +14,7 @@ This page gives an (incomplete) example showing how to do it. More can be found 
  * Jan 5, 2011 - rev. 0.1c
  * Aug 10, 2013 - rev. 0.1d
  * Aug 20, 2013 - rev 0.1e
+ * Aug 24, 2013 - rev 0.1f - Markdown conversion
 
 # Example
 
@@ -27,25 +28,28 @@ The code to describe the circuit is the following:
 
 First import the modules and create a new circuit:
 
-
+```python
     import ahkab
     import circuit, printing, devices
     
     mycircuit = circuit.circuit(title="Butterworth Example circuit")
+```
 
 Elements are to be connected to _nodes_. There is one special node, the reference (gnd):
 
-
+```python
     import ahkab
     from ahkab import circuit, printing, devices
     mycircuit = circuit.circuit(title="Butterworth Example circuit")
     
     gnd = mycircuit.get_ground_node()
+```
 
 and ordinary nodes.
 
 Ordinary nodes can be defined as:
 
+```python
     import ahkab
     from ahkab import circuit, printing, devices
     mycircuit = circuit.circuit(title="Butterworth Example circuit")
@@ -56,12 +60,13 @@ Ordinary nodes can be defined as:
     # the helper function create_node() will check that this is not a
     # node name that was used somewhere else in your circuit
     n1 = mycircuit.create_node('n1')
+```
 
 Then you can use the nodes you have defined to add your elements to the circuit. The circuit instance provides convenient helper functions.
 
 You can use any of these styles:
 
-
+```python
     import ahkab
     from ahkab import circuit, printing, devices
     mycircuit = circuit.circuit(title="Butterworth Example circuit")
@@ -72,10 +77,11 @@ You can use any of these styles:
     mycircuit.add_resistor("R1", n1, n2, 600.)
     # or add directly to the circuit (better double check the node names in big circuits) using keyword args:
     mycircuit.add_resistor(name="R1", ext_n1="n1", ext_n2="n2", R=600)
+```
 
 Using the second style, the passives in example 7.4 can be added as:
 
-
+```python
     import ahkab
     from ahkab import circuit, printing, devices
     mycircuit = circuit.circuit(title="Butterworth Example circuit")
@@ -88,6 +94,7 @@ Using the second style, the passives in example 7.4 can be added as:
     mycircuit.add_inductor(name="L2", ext_n1="n3", ext_n2="n4", L=61.86e-3)
     mycircuit.add_capacitor(name="C2", ext_n1="n4", ext_n2=gnd, C=155.12e-9)
     mycircuit.add_resistor(name="R2", ext_n1="n4", ext_n2=gnd, R=1.2e3)
+```
 
 Next, we want to add the voltage source V1.
 
@@ -97,14 +104,16 @@ Next, we want to add the voltage source V1.
 
 Putting all together:
 
-
+```python
     voltage_step = devices.pulse(v1=0, v2=1, td=500e-9, tr=1e-12, pw=1, tf=1e-12, per=2)
     mycircuit.add_vsource(name="V1", ext_n1="n1", ext_n2=gnd, vdc=5, vac=1, function=voltage_step)
+```
 
 We can now check that the circuit is defined as we intended, generating a netlist.
 
-
+```python
     printing.print_circuit(mycircuit)
+```
 
 If you invoke python now, you should get an output like this:
 
@@ -121,15 +130,17 @@ If you invoke python now, you should get an output like this:
 
 Next, we need to define the analyses to be carried out:
 
-
+```python
     op_analysis = {"type":"op", "guess_label":None}
     ac_analysis = {"type":"ac", "start":1e3, "stop":1e5, "nsteps":100}
     tran_analysis = {"type":"tran", "tstart":0, "tstop":1.2e-3, "tstep":1e-6, "uic":0, "method":None, "ic_label":None}
+```
 
 Next, we process the analyses with verbosity set to zero:
 
-
+```python
     r = ahkab.process_analysis(an_list=[op_analysis, ac_analysis, tran_analysis], circ=mycircuit, outfile="script_output", verbose=0, cli_tran_method=None, guess=True, disable_step_control=False)
+```
 
 Since the output filename has been set to `script_output`, three files will be generated in your working directory: `script_output.ac  script_output.op  script_output.tran`. Inside each one there are the results for the respective simulations.
 
@@ -139,7 +150,7 @@ Save the script to a file and start python in interactive model with:
 
 All results where saved in a variable 'r'. Let's take a look at the OP results:
 
-
+```python
     >>> r
     `{'ac': <results.ac_solution instance at 0xb57e4ec>, 'op': <results.op_solution instance at 0xb57e4cc>, 'tran': <results.tran_solution instance at 0xb57e4fc>}`
     
@@ -148,36 +159,40 @@ All results where saved in a variable 'r'. Let's take a look at the OP results:
     
     >>> r['op'].results
     {'VN4': 3.3333333333333335, 'VN3': 3.3333333333333335, 'VN2': 3.3333333333333335, 'I(L1)': 0.0027777777777777779, 'I(V1)': -0.0027777777777777779, 'I(L2)': 0.0027777777777777779, 'VN1': 5.0}
+```
 
 You can get all the available variables calling the keys() method:
 
-
+```python
     >>> r['op'].keys()
     ['VN1', 'VN2', 'VN3', 'VN4', 'I(L1)', 'I(L2)', 'I(V1)']
     >>> r['op']['VN4']
     3.3333333333333335
+```
 
 Then you can access the data through the dictionary interface, eg:
 
-
+```python
     >>> "The DC output voltage is %s %s" % (r['op']['VN4'] , r['op'].units['VN4'])
     'The DC output voltage is 3.33333333333 V'
+```
 
 A similar interface is available for the AC simulation results:
 
-
+```python
     >>> dir(r['ac'])
     ['__contains__', '__doc__', '__getitem__', '__init__', '__iter__', '__len__', '__module__', '__str__', '_init_file_done', 'add_line', 'filename', 'get', 'get_type', 'gmin', 'has_key', 'iea', 'ier', 'items', 'keys', 'linearization_op', 'netlist_file', 'netlist_title', 'next', 'opoints', 'ostart', 'ostop', 'skip_nodes_list', 'stype', 'temp', 'timestamp', 'units', 'values', 'variables', 'vea', 'ver']
     >>> print(r['ac'])
     <AC simulation results for Butterworth Example circuit (netlist None). LOG sweep, from 1000 Hz to 100000 Hz, 100 points. Run on 2011-12-19 17:24:29, data filename script_output.ac.>
     >>> r['ac'].keys()
     ['#w', '|Vn1|', 'arg(Vn1)', '|Vn2|', 'arg(Vn2)', '|Vn3|', 'arg(Vn3)', '|Vn4|', 'arg(Vn4)', '|I(L1)|', 'arg(I(L1))', '|I(L2)|', 'arg(I(L2))', '|I(V1)|', 'arg(I(V1))']
+```
 
-A similar approach can be used to access the TRAN data set.
+And a similar approach can be used to access the TRAN data set.
 
 The data can be plotted through matplotlib, for example:
 
-
+```python
     import pylab
     
     fig = pylab.figure()
@@ -205,6 +220,7 @@ The data can be plotted through matplotlib, for example:
     pylab.ylabel('arg(V(n4)) [rad]')
     fig.savefig('ac_plot.png')
     pylab.show()
+```
 
 The previous code generates the following plots:
 
@@ -218,7 +234,7 @@ The problem is that the voltages/currents we are looking for may not have been e
 
 Here is a snippet of code to evaluate the attenuation is pass-band and stop band in the example:
 
-
+```python
     import scipy, numpy, scipy.interpolate 
     
     # Normalize the output to the low frequency value and convert to array
@@ -238,14 +254,16 @@ Here is a snippet of code to evaluate the attenuation is pass-band and stop band
     (2e3, -1.0*norm_out_db_interpolated(2e3))
     print "Minimum attenuation in the stop band (%g Hz - Inf) is %g dB" % \
     (6.5e3, -1.0*norm_out_db_interpolated(6.5e3))
+```
 
 You should see the following output:
 
-
+```python
     Maximum attenuation in the pass band (0-2000 Hz) is 0.351373 dB
     Minimum attenuation in the stop band (6500 Hz - Inf) is 30.2088 dB
+```
 
-[Download the python file.](/script.py)
+[Download the python file.](https://raw.github.com/ahkab/ahkab/wiki/script.py)
 
 # Known issues
 
