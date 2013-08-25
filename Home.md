@@ -8,9 +8,9 @@ See **[[this butterworth filter simulation|SimulatingThePythonWay]]** for an exa
 
 ###Supported simulations:###
   * Numeric:
-    * **Operating point**, with guess computation to speed up the solution. See example: [Downscaling current mirror|OPexample]
+    * **Operating point**, with guess computation to speed up the solution. See example: [[Downscaling current mirror|OPexample]]
     * **DC sweep**
-    * **Transient analysis**, available differentiation formulas: implicit Euler, trapezoidal, gear orders from 2 to 5. See for example the [Transient_simulation_example  simulation of a Colpitts Oscillator].
+    * **Transient analysis**, available differentiation formulas: implicit Euler, trapezoidal, gear orders from 2 to 5. See for example the [[Transient_simulation_example  simulation of a Colpitts Oscillator]].
     * **AC analysis**
     * **Periodic steady state analysis** of non-autonomous circuits, _time_ _domain_ shooting and brute-force algorithms.
   * Symbolic: 
