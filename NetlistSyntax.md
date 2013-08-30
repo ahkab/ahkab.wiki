@@ -1,6 +1,4 @@
 <!-- Name: NetlistSyntax -->
-#summary A brief explanation of how netlist files should be written
-#labels Featured
 
 This electronic circuit simulator has a SPICE-like syntax. 
 
@@ -14,11 +12,50 @@ Each line in a netlist file is falls in one of these categories:
  * Blank line (ignored)
 
 *Table of Contents*
-<wiki:toc/>
-# Title
+
+1. [Title](.#title)
+1. [Elements](#elements)
+   1. [Linear elements](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#linear-elements)
+      1. [Resistors](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#resistors)
+      1. [Capacitors](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#capacitors)
+      1. [Inductors](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#inductors)
+      1. [Mutual Inductors](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#mutual-inductors)
+      1. [Independent sources](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#independent-sources)
+         1. [Voltage source](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#voltage-source)
+         1. [Current source](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#current-source)
+      1. [Dependent sources](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#dependent-sources)
+         1. [Voltage controlled voltage source (vcvs)](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#voltage-controlled-voltage-source-vcvs)
+         1. [Voltage controlled current source (vccs)](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#Voltage-controlled-current-source-vcvs)
+   1. [Non-linear elements](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#non-linear-elements)
+      1. [Diode](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#diode)
+      1. [MOS Transistor](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#mos-transistor)
+      1. [User-defined elements](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#user-defined-elements)
+1. [Other](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#other)
+1. [Subcircuit calls](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#subcircuit-calls)
+1. [Device models](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#device-models)
+   1. [Rudimentary EKV 3.0 MOS model](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#rudimentary-ekv-30-mos-model)
+   1. [Square-law MOS model](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#square-law-mos)
+   1. [DIODE model](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#diode-model)
+1. [Types of analyses](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#types-of-analyses)
+   1. [Operating point (OP)](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#operating-point-op)
+   1. [DC sweep](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#dc-sweep)
+   1. [Transient analysis](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#transient-analysis)
+   1. [AC](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#ac)
+   1. [Shooting](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#shooting)
+   1. [Symbolic small-signal and Transfer function](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#symbolic-small-signal-and-transfer-function)
+1. [Other directives](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#other-directives)
+   1. [End](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#end)
+   1. [Ends](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#ends)
+   1. [Ic](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#ic)
+   1. [Include](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#include)
+   1. [Subckt](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#subckt)
+   1. [Plot](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#plot)
+
+## Title
 The title is a special type of comment and it is always the first line of the file. Do not put any other directive here.
-# Elements
-A element is declared with the following general syntax:
+
+## Elements
+In general, an element is declared with the following general syntax:
 
 `<K><description_string> <n1> <n2> [value] [<option>=<value>] [...] ...`
 
@@ -31,48 +68,118 @@ Where:
  * `<option>=<value>` are the parameters of the element
 
 Nodes may have any label, without spaces, except the _reference_ _node_ which has to be 0.
-## Independent sources
-### Voltage source
-`v<string> n1 n2 [type=vdc vdc=float] [type=vac vac=float] [type=....]`
 
-Where the third type (if added) is one of:
- * Sinusoidal source:
-`type=sin vo=<float> va=<float> freq=<float> td=<float> theta=<float>`
- * Exp. source
-`type=exp v1=<float> v2=float td1=float tau1=<float> td2=<float> tau2=<float>`
- * Pulsed source
-`type=pulse v1=<float> v2=<float> td=<float> tr=<float> tf=<float> pw=<float> per=<float>`
-### Current source
-`i<string> n1 n2 [type=idc idc=float] [type=iac iac=float] [type=....]`
-
-The declaration of the time variant part is the same as stated above for voltage sources, except that `vo` becomes `io`, `va` becomes `ia` and so on.
-## Linear components
+## Linear elements
 ### Resistors
-`R<string> n+ n- <value>`
-### Capacitors
-`C<string> n+ n- <value> [ic=<float>]`
-### Inductors
-`L<string> n+ n- <value> [ic=<float>]`
-### Mutual Inductors
-Possible syntax: 
+**General syntax:**
 
-`K<string> <inductor1> <inductor2> <float>`
+`R<string> n+ n- <value>`
+
+* `n+` and `n+` are the element nodes.
+* `value` is the element resistance. It may any non-zero value (negative values are supported too).
+
+**Example:**
+```
+R1 1 0 1k
+RAb_ input output 1e6
+```
+
+### Capacitors
+**General syntax:**
+
+`C<string> n+ n- <value> [ic=<value>]`
+
+* `n+` and `n+` are the element nodes.
+* `value` is the capacitance in Farads.
+* `ic=<value>` is an optional attribute that can be set to provide an initial value for a transient simulation. See also the discussion of the UIC=<value> parameter in TRAN simulations.
+
+**Example:**
+```
+C1 1 0 1u
+Cfeedback out+ in- 1e6
+```
+
+### Inductors
+
+**General syntax:**
+
+`L<string> n+ n- <value> [ic=<float>]`
+
+* `n+` and `n+` are the element nodes.
+* `value` is the inductance in Henry.
+* `ic=<value>` is an optional attribute that can be set to provide an initial value for a transient simulation. See also the discussion of the UIC=<value> parameter in TRAN simulations.
+
+**Example:**
+```
+L1 1 0 1u
+Lchoke inA inB 1e6
+```
+
+### Mutual Inductors
+
+**General syntax:**
+
+Either:
+
+`K<string> <inductor1> <inductor2> <value>`
 
 or
 
-`K<string> <inductor1> <inductor2> k=<float>`
+`K<string> <inductor1> <inductor2> k=<value>`
+
+* `<inductor1>` and `<inductor2>` are the coupled inductors. They need to be specified before the coupling can be inserted.
+* `value` is the coupling factor, `k`. It is a needs to be less than 1.
 
 More information is available in the [MutualInductors] page.
+
+**Example:**
+```
+L1 1 0 1u
+L2 3 4 5u
+K1 L1 L2 0.6
+```
+
+## Independent sources
+
+### Voltage source
+**General syntax:**
+
+`v<string> n1 n2 [type=vdc vdc=float] [type=vac vac=float] [type=....]`
+
+Where the third type (if added) is one of:
+* Sinusoidal source:
+`type=sin vo=<float> va=<float> freq=<float> td=<float> theta=<float>`
+* Exp. source
+`type=exp v1=<float> v2=float td1=float tau1=<float> td2=<float> tau2=<float>`
+* Pulsed source
+`type=pulse v1=<float> v2=<float> td=<float> tr=<float> tf=<float> pw=<float> per=<float>`
+
+### Current source
+**General syntax:**
+
+`i<string> n1 n2 [type=idc idc=float] [type=iac iac=float] [type=....]`
+
+The declaration of the time variant part is the same as stated above for voltage sources, except that `vo` becomes `io`, `va` becomes `ia` and so on.
+
 ## Dependent sources
 ### Voltage controlled voltage source (vcvs)
+**General syntax:**
+
 `E<string> N+ N- Ns+ Ns- <value>`
+
 ### Voltage controlled current source (vccs)
+**General syntax:**
+
 `G<string> N+ N- Ns+ Ns- <value>`
-## Nonlinear components
-The simulator has a few nonlinear components built-in. Others may easily be added as external modules.
+## Non-linear elements
+The simulator has a few non-linear components built-in. Others may easily be added as external modules.
 ### Diode
+**General syntax:**
+
 `D<string> N+ N- <model_id> [<AREA=float> <T=float> <IC=float> <OFF=boolean>]`
 ### MOS Transistor
+**General syntax:**
+
 `M<string> ND NG NS NB <model_id> W=<float> L=<float>`
 
 A MOS device declaration requires:
@@ -84,20 +191,28 @@ A MOS device declaration requires:
  * W: gate width, in meters
  * L: gate length, in meters
 ## User-defined elements
+**General syntax:**
+
 `Y<X> <n1> <n2> module=<module_name> type=<type> [<param1>=<value1> ...]`
 
 Ahkab can parse user-defined elements. In order for this to work, you should write a Python module that supplies the element class. The simulator will attempt to load the module `<module_name>` and it will then look for a class named `<type>` within. 
 
 See doc(netlist_parser.parse_elem_user_defined) for further information.
+
 ## Other
 ### Subcircuit calls
+**General syntax:**
+
 `X<string> name=<subckt_label> [<subckt_node1>=<node_a> <subckt_node2>=<node_b> ... ]`
 
 Insert a subcircuit, connected as specified.
 
 All nodes in the subcircuit specification must be connected to a circuit node. The call can be placed before or after the corresponding .subckt directive.
 # Device models
+
 ## Rudimentary EKV 3.0 MOS model
+**General syntax:**
+
 `.model ekv <model_id> TYPE=<n/p> [TNOM=<float> COX=<float> GAMMA=<float> NSUB=<float> PHI=<float> VTO=<float> KP=<float> TOX=<float> VFB=<float> U0=<float> TCV=<float> BEX=<float>]`
 
 
@@ -118,30 +233,34 @@ The model is missing:
 
 It does identify weak, moderate and strong inversion zones, it is fully symmetrical, it treats N and P devices equally.
 ## Square-law MOS model
+**General syntax:**
+
 `.model mosq <model_id> TYPE=<n/p> [TNOM=<float> COX=<float> GAMMA=<float> NSUB=<float> PHI=<float> VTO=<float> KP=<float> TOX=<float> VFB=<float> U0=<float> TCV=<float> BEX=<float>]`
 
 This is a square-law MOS model without velocity saturation (and second order effects like punch-through and such).
 
-<wiki:comment>
-`M<string> ND NG NS KP=<float> Vt=<float> W=<float> L=<float> type=<n/p> <LAMBDA=float>`
-</wiki:comment>
 ## DIODE model
+**General syntax:**
+
 `.model diode <model_id> [IS=<float> N=<float> ISR=<float> NR=<float> RS=<float> CJ0=<float> M=<float> VJ=<float> FC=<float> CP=<float> TT=<float> BV=<float> IBV=<float> KF=<float> AF=<float> FFE=<float> TEMP=<float> XTI=<float> EG=<float> TBV=<float> TRS=<float> TTT1=<float> TTT2=<float> TM1=<float> TM2=<float>]`
 
 The diode model implements the [Shockley diode equation](http://en.wikipedia.org/wiki/Shockley_diode_equation#Shockley_diode_equation). Currently the capacitance modeling part is missing.
 
 The most important parameters are:
 
-|| *Parameter* || *Default value* || *Description* ||
-|| IS || 1e-14  A || Specific current ||
-|| N || 1.0 || Emission coefficient ||
-|| ISR || 0.0 A || Recombination current ||
-||NR || 2.0 || Recombination coefficient ||
-|| RS || 0.0 ohm || Series resistance per unit area ||
+| *Parameter* | *Default value* | *Description* |
+|:---|---:|:---|
+| IS | 1e-14  A | Specific current |
+| N | 1.0 | Emission coefficient |
+| ISR | 0.0 A | Recombination current |
+|NR | 2.0 | Recombination coefficient |
+| RS | 0.0 ohm | Series resistance per unit area |
 
 please refer to the SPICE documentation and the `diode.py` file for the others.
 # Types of analyses
 ## Operating point (OP)
+**General syntax:**
+
 `.op [guess=<ic_label>]`
 
 This analysis tries to find a DC solution through a pseudo Newthon Rahpson (NR) iteration method. Notice that a non-linear circuit may have zero, a discrete number or infinite OPs.
@@ -153,6 +272,8 @@ The user may supply a better guess, if known. This can be done adding a .ic dire
 
 The t=0 value is automatically added as dc value to every time-variant independent source without a explicit dc value.
 ## DC sweep
+**General syntax:**
+
 `.DC src=<src_name> start=<float> stop=<float> step=<float> type=<linear/log>`
 
 Performs a DC sweep (repeated OP analysis with the value of a voltage or current source changing at every iteration).
@@ -166,25 +287,29 @@ Parameters:
    ** if type=log, S(k+1) = S(k) `*` step
    ** if type=linear, S(k+1) = S(k) + step
 ## Transient analysis
+**General syntax:**
+
 `.TRAN TSTEP=<float> TSTOP=<float> [TSTART=<float>  UIC=0/1/2/3 [IC_LABEL=<string>] METHOD=<string>]`
 
 Performs a transient analysis from tstart (which defaults to 0) to tstop, using the step provided as initial step and the method specified (if any, otherwise defaults to implicit_euler).
 
 Parameters:
- * tstart: the starting point, defaults to zero.
- * tstep: this is the initial step. By default, the program will try to adjust it to keep the estimate error within bounds.
- * tstop: Stop time.
- * UIC (Use Initial Conditions): This is used to specify the state of the circuit at time t=tstart. Available values are 0/1/2/3
-     ** uic=0: all node voltages and currents through v/h/e/sources will be assumed to be zero at t=tstart
-     ** uic=1: the status at t=tstart is the last result from a OP analysis.
-     ** uic=2: the status at t=tstart is the last result from a OP analysis on which are set the values of currents through inductors and voltages on capacitors specified in their ic. This is done very roughly, checking is recommended.
-     ** uic=3: Load a user supplied ic. This requires a .ic directive somewhere in the netlist and a .ic's name and ic_label must match.
- * method: the integration method to be used in transient analysis. Built-in methods are: implicit_euler, trap, gear2, gear3, gear4, gear5 and gear6. Defaults to implicit_euler. May be overriden by the value specified on the command line with the option: -t METHOD or --tran-method=METHOD.
+ * `tstart`: the starting point, defaults to zero.
+ * `tstep`: this is the initial step. By default, the program will try to adjust it to keep the estimate error within bounds.
+ * `tstop`: Stop time.
+ * `UIC` (Use Initial Conditions): This is used to specify the state of the circuit at time `t = tstart`. Available values are `0`, `1`, `2` or `3`.
+     ** `uic=0`: all node voltages and currents through v/h/e/sources will be assumed to be zero at `t = tstart`
+     ** `uic=1`: the status at `t = tstart is the last result from a OP analysis.
+     ** `uic=2`: the status at t=tstart is the last result from a OP analysis on which are set the values of currents through inductors and voltages on capacitors specified in their ic. This is done very roughly, checking is recommended.
+     ** `uic=3`: Load a user supplied ic. This requires a `.ic` directive somewhere in the netlist and a `.ic`'s name and `ic_label` must match.
+ * method: the integration method to be used in transient analysis. Built-in methods are: `implicit_euler`, `trap`, `gear2`, `gear3`, `gear4`, `gear5` and `gear6`. Defaults to `trap`. May be overridden by the value specified on the command line with the option: ` -t METHOD` or ` --tran-method=METHOD`.
 
 High order methods are slower per iteration, but they often can afford a longer step with comparable error, hence they are actually faster in many cases. 
 
-If a transient analysis stops because of a step size too small, use a low order method (ie/trap) and set --t-max-nr to a high value (eg 1000).
+If a transient analysis stops because of a step size too small, use a low order method (ie/trap) and set ` --t-max-nr` to a high value (eg 1000).
 ## AC
+**General syntax:**
+
 `.AC start=<float> stop=<float> nsteps=<integer>`
 
 Performs an AC analysis. 
@@ -204,7 +329,7 @@ This analysis tries to find the periodic steady state (PSS) solution of the circ
 
 Parameters:
  * period: the period of the solution. To be specified only in not autonomous circuits (which are somehow clocked).
- * points: How many time istants use to discretize the solution. If step is set, this is automatically computed.
+ * points: How many time points to use to discretize the solution. If step is set, this is automatically computed.
  * step: Time step on the period. If points is set, this is automatically computed.
  * method: the PSS algorithm to be employed. Options are: shooting (default) and brute-force.
  * autonomous: self-explanatory boolean. If set to true, currently the simulator halts, autonomous circuits are not supported.
