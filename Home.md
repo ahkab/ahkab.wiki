@@ -1,4 +1,4 @@
-This project aims to develop a *SPICE-like electronic circuit simulator*. The code should be easy to read and modify, the main language is Python and it is platform-independent.
+This project aims to develop a **SPICE-like electronic circuit simulator**. The code should be easy to read and modify, the main language is Python and it is platform-independent.
 
 ###News!###
 
