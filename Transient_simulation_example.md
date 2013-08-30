@@ -5,7 +5,7 @@
 
 This is an example of transient simulation, featuring a well-known oscillator.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images//colpitts/colpitts.png)
+[[/images//colpitts/colpitts.png]]
 
 Bias: Vdd=2.5V, Vbias=2V.
 
@@ -89,7 +89,7 @@ The operating point is shown in this section of the program output:
 ### Transient simulation (.TRAN)
 The oscillation builds up quickly, as shown in this plot of Vnd:
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/colpitts/plot-startup.png)
+[[/images/colpitts/plot-startup.png]]
 
 From inspection, the circuit oscillates at 3.002 GHz with an oscillation amplitude of roughly 4V.
 
@@ -99,14 +99,14 @@ It can be shown that an increase in Ib increases the oscillation amplitude. When
 
 Of course, in any case, the average current through M1 has to be equal to Ib.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/colpitts/plot-id.png)
+[[/images/colpitts/plot-id.png]]
 
 This plot shows the voltages across M1 that corresponding to the current waveform above.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/colpitts/plot.png)
+[[/images/colpitts/plot.png]]
 
 During the period, M1 is always on, switching from saturation region (Vgs > Vt, Vgd < Vt) to ohmic operation (channel at both source and drain). The latter happens when Id is maximum.
 
 The next plot shows the oscillation starting off from the very beginning in a phase plane:
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/colpitts/colpitts_phase_plane.png)
+[[/images/colpitts/colpitts_phase_plane.png]]
