@@ -5,7 +5,7 @@
 
 This is an example of transient simulation, featuring a well-known oscillator.
 
-[[/images//colpitts/colpitts.png]]
+[[/images/colpitts/colpitts.png]]
 
 Bias: Vdd=2.5V, Vbias=2V.
 
