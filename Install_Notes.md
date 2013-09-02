@@ -1,5 +1,4 @@
 <!-- Name: Install_Notes -->
-# Install Notes
 ## Requirements
 The program requires the *Python* interpreter (version 2: at least v. 2.6, also see `[0]`), *numpy*, *matplotlib* and *sympy*. 
 
