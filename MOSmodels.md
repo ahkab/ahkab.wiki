@@ -17,13 +17,13 @@ The model declaration is described in
 
 The device has KP=50uA/V^2, VTO=.4, everything else is left as DEFAULT and the voltages are VS=VB=0, VG=1, VD=2 (when they are not being swept.)
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/ekv/mosc_r0.png)
+[[images/ekv/mosc_r0.png]]
 
 ## NMOS TEF
 
 Comparison of the (gm Vt)/Id for the two models. Notice how the square model fails to describe the sub-threshold region.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/ekv/TEF.png)
+[[images/ekv/TEF.png]]
 
 ## OP information
 As a design aid or just to gain insight in the circuit operation, the operating point solution prints the following information:
