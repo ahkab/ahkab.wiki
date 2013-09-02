@@ -1,12 +1,11 @@
 <!-- Name: ToDo -->
-#summary To do list
-#labels Phase-Implementation,Phase-Design
 # Introduction
-There are quite a lot of things that it would be nice to add to the simulator. The following are the outstanding ones.
+There are quite a lot of things that it would be nice to add to the simulator. The following are the outstanding ones. Please [check the issue page](https://github.com/ahkab/ahkab/issues) for the latest items.
 
-Patches implementing any of the following are very welcome. 
+Patches and pull request implementing any of the following are very welcome!
 
-My email is available from the [Project Home](http://code.google.com/p/ahkab/).
+My email is available from the [Project Home](http://code.google.com/p/ahkab/). If you plan to implement any of these consider letting me know first!
+
 ## Programming
  * ~~Sub-circuits support~~
  * Test suite
@@ -27,5 +26,5 @@ My email is available from the [Project Home](http://code.google.com/p/ahkab/).
  * Evaluation of expression (eg GBWP)
  * Optimizer (LSQ based)
 ## Style
- * Code style
+ * Code style: PEP8ify
  * [Proper packaging](http://docs.python.org/dist/dist.html)
