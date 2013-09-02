@@ -1,6 +1,4 @@
 <!-- Name: Install_Notes -->
-#summary Useful information
-#labels Phase-Deploy,Featured
 # Install Notes
 ## Requirements
 The program requires the *Python* interpreter (version 2: at least v. 2.6, also see `[0]`), *numpy*, *matplotlib* and *sympy*. 
@@ -19,11 +17,14 @@ The symbolic analysis capabilities rely on [sympy](http://code.google.com/p/symp
 
 `[0]` Python 3 is currently unsupported, but since all the dependencies support it, porting is possible, albeit it has a low priority for the time being.
 ## Install
-No packages are available now. The project is hosted on a Subversion server: to run ahkab, check out the code [as explained here](http://code.google.com/p/ahkab/source). 
+No packages are available now. The project is hosted on a Subversion server: to run ahkab, check out the code [as explained here](https://github.com/ahkab/ahkab). 
 
-If you don't have [subversion](http://subversion.tigris.org/) already installed:
+If you don't have [git](http://git-scm.com/) already installed:
 
- `# aptitude install subversion`
+ `# aptitude install git`
+
+Alternatively, using subversion or downloading a source-code tarball is also possible.
+
 ## Runtime
 ahkab can be run from the command line or inside a python script. See the wiki for more information.
 
@@ -31,6 +32,7 @@ A typical command line is:
 
  `$ ahkab -o graph.dat <netlist file>`
 
-See `ahkab --help` for command line switches. 
+See `ahkab --help` for command line switches.
+ 
 ## Thanks
 Many thanks to the developers of the above libraries, their effort made this project possible. :)
