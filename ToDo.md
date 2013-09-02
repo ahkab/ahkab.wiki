@@ -6,12 +6,13 @@ Patches and pull request implementing any of the following are very welcome!
 
 My email is available from the [Project Home](http://code.google.com/p/ahkab/). If you plan to implement any of these consider letting me know first!
 
-## Programming
+### Programming
  * ~~Sub-circuits support~~
  * Test suite
  * A proper netlist parser
  * Ability to extract internal parameters from devices (eg. M1.gm)
-## Simulation
+
+### Simulation
  * PSS of autonomous circuits
  * Non-linear capacitors and inductors
  * ~~AC analysis~~
@@ -20,11 +21,13 @@ My email is available from the [Project Home](http://code.google.com/p/ahkab/). 
  * More non-linear elements models: e.g. BJT
  * Parametric simulations
  * Monte Carlo simulations
-## Post-processing
+
+### Post-processing
  * ~~Plotting~~
  * Fourier transform of the results
  * Evaluation of expression (eg GBWP)
  * Optimizer (LSQ based)
-## Style
+
+### Style
  * Code style: PEP8ify
  * [Proper packaging](http://docs.python.org/dist/dist.html)
