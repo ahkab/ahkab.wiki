@@ -5,9 +5,9 @@
 
 This is an example of simulation.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/mixer-sb.png)
+[[images/mixer-sb.png]]
 
-The RF source is sinusoidal with amplitude 0.2V at frf=11MHz, the local oscillator (LO) differential signal is a square wave at flo=10MHz between -5V and +5V to ensure complete switching of the MOS pair. Biasing is not shown.
+The RF source is sinusoidal with amplitude `0.2V` at `frf=11MHz`, the local oscillator (LO) differential signal is a square wave at `flo = 10MHz` between `-5V` and `+5V` to ensure complete switching of the MOS pair. Biasing is not shown.
 
 ## Netlist
 
@@ -39,20 +39,20 @@ Start ahkab with:
 
 `./ahkab.py -o mixer-sb-graph  --t-max-nr 1000 -t trap --t-fixed-step mixer-sb.spc`
 
-The simulation takes some time because we required 40e3 time steps, depending on the type of machine. The simulation time may be shorted setting `tstop` to a lower value.
+The simulation takes some time because we required `40e3` time steps, depending on the type of machine. The simulation time may be shorted setting `tstop` to a lower value.
 
 ## Results
 
 The following image shows the differential output voltage Vout for a short time interval.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/mixer-sb-vout.png)
+[[images/mixer-sb-vout.png]]
 
-Amplitude plot of the FFT of Vout:
+Amplitude plot of the FFT of `Vout`:
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/mixer-sb-vout-fft.png)
+[[images/mixer-sb-vout-fft.png]]
 
 The results show correctly:
-  * The down-converted signal at f = frf-flo = 1MHz
-  * The up-converted signal at f = frf + flo = 21MHz
-  * Strong LO feed-through at f=flo=10MHz, with odd order harmonics only
-  * Various signals due to the products between the RF signal and the LO signal harmonics (eg at f = 3*flo-frf = 19MHz)
+  * The down-converted signal at `f = frf-flo = 1MHz`
+  * The up-converted signal at `f = frf + flo = 21MHz`
+  * Strong LO feed-through at `f=flo=10MHz`, with odd order harmonics only
+  * Various signals due to the products between the RF signal and the LO signal harmonics (eg at `f = 3*flo-frf = 19MHz`)
