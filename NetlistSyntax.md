@@ -20,6 +20,7 @@ Each line in a netlist file is falls in one of these categories:
       1. [Capacitors](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#capacitors)
       1. [Inductors](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#inductors)
       1. [Mutual Inductors](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#mutual-inductors)
+      1. [Voltage-controlled switch](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#voltage-controlled-switch)
       1. [Independent sources](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#independent-sources)
          1. [Voltage source](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#voltage-source)
          1. [Current source](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#current-source)
@@ -36,6 +37,7 @@ Each line in a netlist file is falls in one of these categories:
    1. [Rudimentary EKV 3.0 MOS model](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#rudimentary-ekv-30-mos-model)
    1. [Square-law MOS model](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#square-law-mos)
    1. [DIODE model](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#diode-model)
+   1. [TANH(x)-shaped switch model](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#tanhx-shaped-switch-model)
 1. [Types of analyses](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#types-of-analyses)
    1. [Operating point (OP)](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#operating-point-op)
    1. [DC sweep](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#dc-sweep)
@@ -75,7 +77,7 @@ Nodes may have any label, without spaces, except the _reference_ _node_ which ha
 
 `R<string> n+ n- <value>`
 
-* `n+` and `n+` are the element nodes.
+* `n+` and `n-` are the element nodes.
 * `value` is the element resistance. It may any non-zero value (negative values are supported too).
 
 **Example:**
@@ -89,7 +91,7 @@ RAb_ input output 1e6
 
 `C<string> n+ n- <value> [ic=<value>]`
 
-* `n+` and `n+` are the element nodes.
+* `n+` and `n-` are the element nodes.
 * `value` is the capacitance in Farads.
 * `ic=<value>` is an optional attribute that can be set to provide an initial value for a transient simulation. See also the discussion of the UIC=<value> parameter in TRAN simulations.
 
@@ -105,7 +107,7 @@ Cfeedback out+ in- 1e6
 
 `L<string> n+ n- <value> [ic=<float>]`
 
-* `n+` and `n+` are the element nodes.
+* `n+` and `n-` are the element nodes.
 * `value` is the inductance in Henry.
 * `ic=<value>` is an optional attribute that can be set to provide an initial value for a transient simulation. See also the discussion of the UIC=<value> parameter in TRAN simulations.
 
@@ -139,6 +141,15 @@ L2 3 4 5u
 K1 L1 L2 0.6
 ```
 
+### Voltage-controlled switch
+**General syntax:**
+
+`S<string> n+ n- ns+ ns- <model_id>`
+
+* `n+` and `n-` are the nodes corresponding to the output port, where the switch opens and closes the connection.
+* `ns+` and `ns-` are the nodes corresponding to the driving port, where the voltage setting the switch status is read.
+* `model_id` is the model describing the switch operation. Notice that even if an ideal switch is a (piece-wise) linear element, its model implementation may not be, depending on the implementation details of the transition region.
+
 ## Independent sources
 
 ### Voltage source
@@ -162,15 +173,24 @@ Where the third type (if added) is one of:
 The declaration of the time variant part is the same as stated above for voltage sources, except that `vo` becomes `io`, `va` becomes `ia` and so on.
 
 ## Dependent sources
-### Voltage controlled voltage source (vcvs)
+### Voltage-controlled voltage source (vcvs)
 **General syntax:**
 
-`E<string> N+ N- Ns+ Ns- <value>`
+`E<string> n+ n- ns+ ns- <value>`
 
-### Voltage controlled current source (vccs)
+* `n+` and `n-` are the nodes corresponding to the output port, where the voltage is forced.
+* `ns+` and `ns-` are the nodes corresponding to the driving port, where the voltage is read.
+* `value` is the proportionality factor, ie: `V(n+) - V(n-) = value*[V(sn+) - V(sn-)]`.
+
+### Voltage-controlled current source (vccs)
 **General syntax:**
 
-`G<string> N+ N- Ns+ Ns- <value>`
+`G<string> n+ n- ns+ ns- <value>`
+
+* `n+` and `n-` are the nodes corresponding to the output port, where the current is forced.
+* `ns+` and `ns-` are the nodes corresponding to the driving port, where the voltage is read.
+* `value` is the proportionality factor, ie: `I(n+,n-) = value*[V(sn+) - V(sn-)]`.
+
 ## Non-linear elements
 The simulator has a few non-linear components built-in. Others may easily be added as external modules.
 ### Diode
@@ -215,7 +235,6 @@ All nodes in the subcircuit specification must be connected to a circuit node. T
 
 `.model ekv <model_id> TYPE=<n/p> [TNOM=<float> COX=<float> GAMMA=<float> NSUB=<float> PHI=<float> VTO=<float> KP=<float> TOX=<float> VFB=<float> U0=<float> TCV=<float> BEX=<float>]`
 
-
 The EKV model was developed by Matthias Bucher, Christophe Lallement, Christian Enz, Fabien Théodoloz, François Krummenacher at the Electronics Laboratories, Swiss Federal Institute of Technology (EPFL), Lausanne, Switzerland.
 
 It is described here: 
@@ -257,6 +276,39 @@ The most important parameters are:
 | RS | 0.0 ohm | Series resistance per unit area |
 
 please refer to the SPICE documentation and the `diode.py` file for the others.
+
+## TANH(x)-shaped switch model
+
+**General syntax:**
+
+There are two possible syntax:
+
+`.model SW <model_id> VT=<float> VH=<float> RON=<float> ROFF=<float>`
+
+`.model SW <model_id> VON=<float> VOFF=<float> RON=<float> ROFF=<float>`
+
+This model implements a voltage-controlled switch where the transition is modeled with tanh(x).
+
+Hysteresis is supported through the parameter VH. When set, the two thresholds become `VT+VH` and `VT-VH` (distance `2*VH`!).
+
+
+When VON and VOFF are specified instead of VT and VH, the latter two are set from the former according to the relationships:
+
+* `VT = (VON-VOFF)/2 + VOFF`
+* `VH = 1e-3*VT`
+
+**Parameters and default values:**
+
+| *Parameter* | *Default value* | *Description* | *Restrictions* |
+|:---|---:|:---|:---|
+| VT | 0 V | Threshold voltage ||
+| VH | 0 V | Hysteresis voltage |Must be positive|
+| RON | 1 ohm | ON-state resistance |Must be non-zero|
+| ROFF | 1/gmin | OFF-state resistance |Must be non-zero|
+
+
+
+
 # Types of analyses
 ## Operating point (OP)
 **General syntax:**
