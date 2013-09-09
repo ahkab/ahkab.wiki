@@ -53,11 +53,11 @@ The period of each voltage waveform in the ring is approximatively 37.8ns, the c
 
 The following image shows the in/out voltages of all the inverters composing the ring.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/ring-osc/ring-osc-13-v.png)
+![](images/ring-osc/ring-osc-13-v.png)
 
 The current from the supply is in the next figure.
 
-![](https://raw.github.com/ahkab/ahkab/wiki/images/ring-osc/ring-osc-13-i.png)
+![](images/ring-osc/ring-osc-13-i.png)
 
 ## Verbose output with notes
 
