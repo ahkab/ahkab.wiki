@@ -4,23 +4,23 @@ This project aims to develop a **SPICE-like electronic circuit simulator**. The 
 
  * `ahkab` can now be run stand-alone with a netlist file or _within Python scripts as a library_. This will likely become the preferred way in the future.
 
-See **[[this butterworth filter simulation|SimulatingThePythonWay]]** for an example/tentative tutorial.
+See **[[this butterworth filter simulation|Example:-Python-API]]** for an example/tentative tutorial.
 
 ###Supported simulations:###
   * Numeric:
-    * **Operating point**, with guess computation to speed up the solution. See example: [[Downscaling current mirror|OPexample]]
+    * **Operating point**, with guess computation to speed up the solution. See example: [[Downscaling current mirror|Example:-OP-simulation]]
     * **DC sweep**
-    * **Transient analysis**, available differentiation formulas: implicit Euler, trapezoidal, gear orders from 2 to 5. See for example the [[simulation of a Colpitts Oscillator|Transient_simulation_example]].
+    * **Transient analysis**, available differentiation formulas: implicit Euler, trapezoidal, gear orders from 2 to 5. See for example the [[simulation of a Colpitts Oscillator|Example:-Transient-simulation-1]].
     * **AC analysis**
     * **Periodic steady state analysis** of non-autonomous circuits, _time_ _domain_ shooting and brute-force algorithms.
   * Symbolic: 
-    * **Small signal analysis**, AC or DC, with extraction of transfer functions, DC gain, poles and zeros. Various examples [[on this page|SymbolicExamples]].
+    * **Small signal analysis**, AC or DC, with extraction of transfer functions, DC gain, poles and zeros. Various examples [[on this page|Example:-Symbolic-simulation]].
 
 The results are saved to disk, plotted or printed to stdout and can be read/processed by the most common tools (eg. [Octave](http://www.gnu.org/software/octave/), [gnuplot](http://www.gnuplot.info/), [Matlab](http://www.mathworks.com/products/matlab/), [gwave](http://www.telltronics.org/software/gwave/) and others)
 
 ###Download and install###
 
-There are no packages for the time being (this program is at an early development stage). Go to [ahkab on github](https://github.com/ahkab/ahkab) and follow the instructions to check out the code. You can find the list of the dependencies in the [[Install notes|Install_Notes]].
+There are no packages for the time being (this program is at an early development stage). Go to [ahkab on github](https://github.com/ahkab/ahkab) and follow the instructions to check out the code. You can find the list of the dependencies in the [[Install notes|Install:-Notes]].
 
 ###Run standalone###
 
@@ -32,9 +32,9 @@ See `ahkab --help` for command line switches.
 
 The simulator can either be run from the command line with a netlist file or included in a python script. Both possibilities will be maintained for the foreseeable future. 
 
-Refer to the [[netlist syntax page|NetlistSyntax]] for how to write the netlist files that describe the circuit. Experience with running SPICE or other commercial simulators can be useful.
+Refer to the [[netlist syntax page|Help:-Netlist-Syntax]] for how to write the netlist files that describe the circuit. Experience with running SPICE or other commercial simulators can be useful.
 
-The latter option is shown briefly in the **[[Simulating the Python way|SimulatingThePythonWay]]** wiki page. The code comes with docstrings associated with _most_ functions, type `help(ahkab.function_name)`.
+The latter option is shown briefly in the **[[Simulating the Python way|Example:-Python-API]]** wiki page. The code comes with docstrings associated with _most_ functions, type `help(ahkab.function_name)`.
 
 ###Bugs and patches###
 
