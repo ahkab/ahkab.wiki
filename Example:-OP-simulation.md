@@ -1,4 +1,4 @@
-<!-- Name: OPexample -->
+<!-- Name: OP example -->
 ## Introduction
 
 This page shows the operating point simulation of some circuits.
