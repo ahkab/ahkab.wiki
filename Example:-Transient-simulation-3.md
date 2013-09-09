@@ -1,5 +1,6 @@
 <!-- Name: ringosc13 -->
-# Transient simulation of a ring oscillator composed by 13 inverters
+# Transient simulation of a ring oscillator
+## composed by 13 inverters
 
 ## Introduction
 
