@@ -9,7 +9,7 @@ There are two MOS simulation models available in the simulator:
 ## NMOS/PMOS model declaration
 
 The model declaration is described in 
-[[the relevant section of the Netlist syntax page|NetlistSyntax]]
+[[the relevant section of the Netlist syntax page|Help:-NetlistSyntax]]
 
 *NOTE THAT (_ENHANCEMENT_) PMOS DEVICES NEED A NEGATIVE THRESHOLD VOLTAGE* to operate correctly.
 
