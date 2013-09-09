@@ -1,7 +1,7 @@
-<!-- Name: SimulatingThePythonWay -->
+<!-- Name: Example: Python API -->
 # Introduction
 
-Interacting with ahkab inside a python program gives the user the ability to employ the extreme flexibility and power of Python.
+*Simulating The Python Way*: interacting with ahkab inside a python program gives the user the ability to employ the extreme flexibility and power of Python.
 
 This page gives an (incomplete) example showing how to do it. More can be found in `help(circuit.circuit)`.
 
