@@ -8,6 +8,7 @@ Each line in a netlist file falls in one of these categories:
  * The title.
  * A element declaration.
  * A analysis declaration.
+ * A directive declaration (eg. `.ic` or `.end`).
  * A comment. Comments start with `*`
  * Blank line (ignored)
 
@@ -54,7 +55,7 @@ Each line in a netlist file falls in one of these categories:
    1. [Plot](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#plot)
 
 ## Title
-The title is a special type of comment and it is always the first line of the file. Do not put any other directive here.
+The title is a special type of comment and it is **always the first line in the file**. *Do not put any other directive here.*
 
 ## Elements
 In general, an element is declared with the following general syntax:
