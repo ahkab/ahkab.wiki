@@ -362,7 +362,9 @@ Parameters:
 High order methods are slower per iteration, but they often can afford a longer step with comparable error, hence they are actually faster in many cases. 
 
 If a transient analysis stops because of a step size too small, use a low order method (ie/trap) and set ` --t-max-nr` to a high value (eg 1000).
+
 ## AC
+
 **General syntax:**
 
 `.AC start=<float> stop=<float> nsteps=<integer>`
@@ -377,7 +379,9 @@ Parameters:
  * start: the starting _angular_ _frequency_ of the sweep.
  * stop: the final angular frequency
  * nsteps: the number of steps to be executed
+
 ## Shooting
+
 `.SHOOTING period=n [points=n step=n method=<string> autonomous=bool]`
 
 This analysis tries to find the periodic steady state (PSS) solution of the circuit. 
@@ -388,7 +392,9 @@ Parameters:
  * step: Time step on the period. If points is set, this is automatically computed.
  * method: the PSS algorithm to be employed. Options are: shooting (default) and brute-force.
  * autonomous: self-explanatory boolean. If set to true, currently the simulator halts, autonomous circuits are not supported.
+
 ## Symbolic small-signal and Transfer function
+
 `.symbolic [tf=<source_name> ac=bool]`
 
   * tf: If the source is specified, all results are differentiated with respect to the source value (transfer functions). 
@@ -399,27 +405,38 @@ Performs a small-signal analysis of the circuit, optionally including AC element
 Results are printed to stdout.
 
 We rely on the sympy library for symbolic computations. The library is under development and might have trouble (or take a long time) with medium-big netlists. Improvements are on their way.
+
 # Other directives
+
 ## End
+
 `.end`
 
 Force the parser to stop reading the netlist. Everything after this line is disregarded.
+
 ## Ends
+
 `.ends`
 
 Closes a subcircuit block.
+
 ## Ic
+
 `.ic name=<ic_label> [v<node>=<value> i<element_name>=<value> ... ]`
 
 This allows the specification of a state of a circuit. Every node voltage or current (through appropriate elements) may be specified. If not set, it will be set to 0. 
 Notice that setting a inappropriate or inconsistent ic will create convergence problems.
 
 To use a ic in a transient analysis, set '`UIC=3`' and '`IC_LABEL=<ic_label>`'.
+
 ## Include
+
 `.include <filename>`
 
 Include a file. It's equivalent to copy & paste the contents of the file to the bottom of the netlist.
+
 ## Subckt
+
 `.subckt <subckt_label> [node1 node2 ... ]`
 
 Subcircuits are netlist block that may be called anywhere in the circuit using a subckt call. They can have other subckt calls within - but beware of recursively calling the same subcircuit! 
@@ -427,7 +444,9 @@ Subcircuits are netlist block that may be called anywhere in the circuit using a
 They can hold other directives, but the placement of the directive doesn't change its meaning (ie if you add a .op line in the subcircuit or outside of it it's the same).
 
 They can't be nested and have to be ended by a `.ends` directive.
+
 ## Plot
+
 `.plot <simulation_type> [variable1 variable2 ... ]`
 
 Parameters:
