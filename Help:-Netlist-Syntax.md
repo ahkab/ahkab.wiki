@@ -4,7 +4,7 @@ This electronic circuit simulator has a SPICE-like syntax.
 
 Circuits are described in text files called _netlists_. 
 
-Each line in a netlist file is falls in one of these categories:
+Each line in a netlist file falls in one of these categories:
  * The title.
  * A element declaration.
  * A analysis declaration.
