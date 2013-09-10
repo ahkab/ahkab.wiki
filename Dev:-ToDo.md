@@ -1,5 +1,5 @@
 <!-- Name: ToDo -->
-# Introduction
+### Introduction
 There are quite a lot of things that it would be nice to add to the simulator. The following are the outstanding ones. Please [check the issue page](https://github.com/ahkab/ahkab/issues) for the latest items.
 
 Patches and pull request implementing any of the following are very welcome!
