@@ -339,7 +339,9 @@ Parameters:
  * step: sets the value of the source from an iteration (k) to the next (k+1):
    ** if type=log, S(k+1) = S(k) `*` step
    ** if type=linear, S(k+1) = S(k) + step
+
 ## Transient analysis
+
 **General syntax:**
 
 `.TRAN TSTEP=<float> TSTOP=<float> [TSTART=<float>  UIC=0/1/2/3 [IC_LABEL=<string>] METHOD=<string>]`
