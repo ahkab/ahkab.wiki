@@ -349,15 +349,16 @@ Parameters:
 Performs a transient analysis from tstart (which defaults to 0) to tstop, using the step provided as initial step and the method specified (if any, otherwise defaults to implicit_euler).
 
 Parameters:
- * `tstart`: the starting point, defaults to zero.
- * `tstep`: this is the initial step. By default, the program will try to adjust it to keep the estimate error within bounds.
- * `tstop`: Stop time.
- * `UIC` (Use Initial Conditions): This is used to specify the state of the circuit at time `t = tstart`. Available values are `0`, `1`, `2` or `3`.
-     ** `uic=0`: all node voltages and currents through v/h/e/sources will be assumed to be zero at `t = tstart`
-     ** `uic=1`: the status at `t = tstart is the last result from a OP analysis.
-     ** `uic=2`: the status at t=tstart is the last result from a OP analysis on which are set the values of currents through inductors and voltages on capacitors specified in their ic. This is done very roughly, checking is recommended.
-     ** `uic=3`: Load a user supplied ic. This requires a `.ic` directive somewhere in the netlist and a `.ic`'s name and `ic_label` must match.
- * method: the integration method to be used in transient analysis. Built-in methods are: `implicit_euler`, `trap`, `gear2`, `gear3`, `gear4`, `gear5` and `gear6`. Defaults to `trap`. May be overridden by the value specified on the command line with the option: ` -t METHOD` or ` --tran-method=METHOD`.
+
+* `tstart`: the starting point, defaults to zero.
+* `tstep`: this is the initial step. By default, the program will try to adjust it to keep the estimate error within bounds.
+* `tstop`: Stop time.
+* `UIC` (Use Initial Conditions): This is used to specify the state of the circuit at time `t = tstart`.  Available values are `0`, `1`, `2` or `3`.
+  * `uic=0`: all node voltages and currents through v/h/e/sources will be assumed to be zero at `t = tstart`
+  * `uic=1`: the status at `t = tstart is the last result from a OP analysis.
+  * `uic=2`: the status at t=tstart is the last result from a OP analysis on which are set the values of currents through inductors and voltages on capacitors specified in their ic. This is done very roughly, checking is recommended.
+  * `uic=3`: Load a user supplied ic. This requires a `.ic` directive somewhere in the netlist and a `.ic`'s name and `ic_label` must match.
+* method: the integration method to be used in transient analysis. Built-in methods are: `implicit_euler`, `trap`, `gear2`, `gear3`, `gear4`, `gear5` and `gear6`. Defaults to `trap`. May be overridden by the value specified on the command line with the option: ` -t METHOD` or ` --tran-method=METHOD`.
 
 High order methods are slower per iteration, but they often can afford a longer step with comparable error, hence they are actually faster in many cases. 
 
