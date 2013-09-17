@@ -198,20 +198,24 @@ The simulator has a few non-linear components built-in. Others may easily be add
 **General syntax:**
 
 `D<string> N+ N- <model_id> [<AREA=float> <T=float> <IC=float> <OFF=boolean>]`
+
 ### MOS Transistor
+
 **General syntax:**
 
-`M<string> ND NG NS NB <model_id> W=<float> L=<float>`
+`M<string> nd ng ns nb <model_id> w=<float> l=<float>`
 
 A MOS device declaration requires:
- * ND: the drain node
- * NG: the gate node
- * NS: the source node
- * NB: the bulk node
- * model_id: this is a string that connects this device to a .model declaration that has to be available in the netlist. The model is actually responsible of the operation of the device.
- * W: gate width, in meters
- * L: gate length, in meters
+ * `nd`: the drain node
+ * `ng`: the gate node
+ * `ns`: the source node
+ * `nb`: the bulk node
+ * `model_id`: this is a string that links this device to a `.model` declaration in the netlist. The model is actually responsible of the operation of the device.
+ * `w`: gate width, in meters
+ * `l`: gate length, in meters
+
 ## User-defined elements
+
 **General syntax:**
 
 `Y<X> <n1> <n2> module=<module_name> type=<type> [<param1>=<value1> ...]`
@@ -221,7 +225,9 @@ Ahkab can parse user-defined elements. In order for this to work, you should wri
 See doc(netlist_parser.parse_elem_user_defined) for further information.
 
 ## Other
+
 ### Subcircuit calls
+
 **General syntax:**
 
 `X<string> name=<subckt_label> [<subckt_node1>=<node_a> <subckt_node2>=<node_b> ... ]`
@@ -232,6 +238,7 @@ All nodes in the subcircuit specification must be connected to a circuit node. T
 # Device models
 
 ## Rudimentary EKV 3.0 MOS model
+
 **General syntax:**
 
 `.model ekv <model_id> TYPE=<n/p> [TNOM=<float> COX=<float> GAMMA=<float> NSUB=<float> PHI=<float> VTO=<float> KP=<float> TOX=<float> VFB=<float> U0=<float> TCV=<float> BEX=<float>]`
@@ -252,7 +259,9 @@ The model is missing:
  * quasistatic implementation
 
 It does identify weak, moderate and strong inversion zones, it is fully symmetrical, it treats N and P devices equally.
+
 ## Square-law MOS model
+
 **General syntax:**
 
 `.model mosq <model_id> TYPE=<n/p> [TNOM=<float> COX=<float> GAMMA=<float> NSUB=<float> PHI=<float> VTO=<float> KP=<float> TOX=<float> VFB=<float> U0=<float> TCV=<float> BEX=<float>]`
@@ -290,10 +299,10 @@ There are two possible syntax:
 
 This model implements a voltage-controlled switch where the transition is modeled with tanh(x).
 
-Hysteresis is supported through the parameter VH. When set, the two thresholds become `VT+VH` and `VT-VH` (distance `2*VH`!).
+Hysteresis is supported through the parameter `VH`. When set, the two thresholds become `VT+VH` and `VT-VH` (distance `2*VH`!).
 
 
-When VON and VOFF are specified instead of VT and VH, the latter two are set from the former according to the relationships:
+When `VON` and `VOFF` are specified instead of `VT` and `VH`, the latter two are set from the former according to the relationships:
 
 * `VT = (VON-VOFF)/2 + VOFF`
 * `VH = 1e-3*VT`
@@ -307,11 +316,10 @@ When VON and VOFF are specified instead of VT and VH, the latter two are set fro
 | RON | 1 ohm | ON-state resistance |Must be non-zero|
 | ROFF | 1/gmin | OFF-state resistance |Must be non-zero|
 
-
-
-
 # Types of analyses
+
 ## Operating point (OP)
+
 **General syntax:**
 
 `.op [guess=<ic_label>]`
@@ -323,8 +331,10 @@ The program has a built in method that tries to generate a "smart" initial guess
 
 The user may supply a better guess, if known. This can be done adding a .ic directive somewhere in the netlist file and setting `guess=<ic_label>` where `<ic_label>` matches the .ic's `name=<ic_label>`.
 
-The t=0 value is automatically added as dc value to every time-variant independent source without a explicit dc value.
+The `t = 0` value is automatically added as dc value to every time-variant independent source without a explicit dc value.
+
 ## DC sweep
+
 **General syntax:**
 
 `.DC src=<src_name> start=<float> stop=<float> step=<float> type=<linear/log>`
