@@ -9,8 +9,9 @@ Each line in a netlist file falls in one of these categories:
  * A element declaration.
  * A analysis declaration.
  * A directive declaration (eg. `.ic` or `.end`).
- * A comment. Comments start with `*`
- * Blank line (ignored)
+ * A comment. Comments start with `*`.
+ * A continuation line. Continuation lines start with `+`.
+ * Blank line (ignored).
 
 *Table of Contents*
 
@@ -433,9 +434,9 @@ Closes a subcircuit block.
 
 ## Ic
 
-`.ic name=<ic_label> [v<node>=<value> i<element_name>=<value> ... ]`
+`.ic name=<ic_label> [v(<node>)=<value> i(<element_name>)=<value> ... ]`
 
-This allows the specification of a state of a circuit. Every node voltage or current (through appropriate elements) may be specified. If not set, it will be set to 0. 
+This allows the specification of a state of a circuit. Every node voltage or current (through appropriate elements) may be specified. If not set, it will be set to `0`. 
 Notice that setting a inappropriate or inconsistent ic will create convergence problems.
 
 To use a ic in a transient analysis, set '`UIC=3`' and '`IC_LABEL=<ic_label>`'.
