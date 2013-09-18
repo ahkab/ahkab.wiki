@@ -1,5 +1,5 @@
 import ahkab
-import circuit, printing, devices
+from ahkab import ahkab, circuit, printing, devices
 
 mycircuit = circuit.circuit(title="Butterworth Example circuit", filename=None)
 
@@ -17,11 +17,11 @@ mycircuit.add_vsource(name="V1", ext_n1="n1", ext_n2=gnd, vdc=5, vac=1, function
 
 printing.print_circuit(mycircuit)
 
-op_analysis = {"type":"op", "guess_label":None}
-ac_analysis = {"type":"ac", "start":1e3, "stop":1e5, "nsteps":100}
-tran_analysis = {"type":"tran", "tstart":0, "tstop":1.2e-3, "tstep":1e-6, "uic":0, "method":None, "ic_label":None}
+op_analysis = ahkab.new_op()
+ac_analysis = ahkab.new_ac(start=1e3, stop=1e5, points=100)
+tran_analysis = ahkab.new_tran(tstart=0, tstop=1.2e-3, tstep=1e-6, x0=None)
 
-r = ahkab.process_analysis(an_list=[op_analysis, ac_analysis, tran_analysis], circ=mycircuit, outfile="script_output", verbose=0, cli_tran_method=None, guess=True, disable_step_control=False)
+r = ahkab.run(mycircuit, an_list=[op_analysis, ac_analysis, tran_analysis])
 
 import pylab
 
