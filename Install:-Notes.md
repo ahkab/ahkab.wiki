@@ -3,8 +3,8 @@
 The program requires:
 * the **Python 2 interpreter** (at least v.2.6, also see `[0]`), 
 * **numpy**, 
-* **matplotlib** and 
-* **sympy**. 
+* **matplotlib**, 
+*  and **sympy**. 
 
 ***
 
@@ -27,16 +27,22 @@ The symbolic analysis capabilities rely on [sympy](http://code.google.com/p/symp
 `[0]` Python 3 is currently unsupported, but since all the dependencies support it, porting is possible, albeit it has a low priority for the time being.
 
 ## Install
-No packages are available now. The project is hosted on a Subversion server: to run ahkab, check out the code [as explained here](https://github.com/ahkab/ahkab). 
+
+The project is hosted on GitHub: to run ahkab, you can [download a tarball containing the source code](https://github.com/ahkab/ahkab/archive/master.zip) or check out the code [as explained here](https://github.com/ahkab/ahkab). 
 
 If you don't have [git](http://git-scm.com/) already installed:
 
  `# aptitude install git`
 
-Alternatively, using subversion or downloading a source-code tarball is also possible.
+Alternatively, using subversion is also possible.
+
+You can install the module for your user on your *UNIX system with the distutils script provided:
+
+ `python setup.py install --prefix=~/.local`
 
 ## Runtime
-ahkab can be run from the command line or inside a python script. See the wiki for more information.
+
+ahkab can be run from **the command line** or **inside a python script**. For the following to work, you need to add a link named `ahkab` to `ahkab/__main__.py` to your `$PATH`. See the wiki for more information.
 
 A typical command line is:
 
