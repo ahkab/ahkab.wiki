@@ -3,6 +3,8 @@
 
 <strong><a href="/ahkab/ahkab/wiki/Install:-Notes">Install: Notes</a></strong></br>
 
+<strong><a href="/ahkab/ahkab/wiki/Install:-numpy-and-scipy">Install: numpy and scipy</a></strong></br>
+
 <strong><a href="/ahkab/ahkab/wiki/News">News</a></strong></br>
 
 <strong><a href="https://github.com/ahkab/ahkab/blob/master/COPYING">Copying (on Master)</a></strong></br>
