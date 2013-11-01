@@ -91,3 +91,11 @@ blas_mkl_info:
 mkl_info:
   NOT AVAILABLE
 ```
+
+### Troubleshooting
+
+For some reason, the gf77 atlas lib is not found on machine I own, and installing scipy fails. I do not understand why, but correcting LD_LIBRARY_PATH manually fixed it.
+
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/lapack:/usr/lib/atlas-base
+```
