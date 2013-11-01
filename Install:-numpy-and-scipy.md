@@ -1,6 +1,6 @@
 ## How to install numpy and scipy on a debian-based system
 
-Debian ships with the `python-numpy` and `python-scipy` packages. As of writing, the version of `numpy` and `scipy` available in Debian Stable is 1.6.2 and 0.10.1, while the up-to-date versions are 1.7.0 and 0.13.0, respectively.
+Debian ships with the `python-numpy` and `python-scipy` packages. As of writing, the versions of `numpy` and `scipy` available in Debian Stable are 1.6.2 and 0.10.1, while the up-to-date versions are 1.8.0 and 0.13.0, respectively.
 
 It is well worth to update the system.
 
