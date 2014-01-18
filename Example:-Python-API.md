@@ -29,7 +29,7 @@ First import the modules and create a new circuit:
 
 ```python
 import ahkab
-import circuit, printing, devices
+from ahkab import circuit, printing, devices
     
 mycircuit = circuit.circuit(title="Butterworth Example circuit")
 ```
