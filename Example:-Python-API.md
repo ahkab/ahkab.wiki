@@ -201,9 +201,9 @@ The data can be plotted through matplotlib, for example:
     
     fig = pylab.figure()
     pylab.title(mycircuit.title + " - TRAN Simulation")
-    pylab.plot(r['tran']['T'].T, r['tran']['VN1'].T, label="Input voltage")
+    pylab.plot(r['tran']['T'], r['tran']['VN1'], label="Input voltage")
     pylab.hold(True)
-    pylab.plot(r['tran']['T'].T, r['tran']['VN4'].T, label="output voltage")
+    pylab.plot(r['tran']['T'], r['tran']['VN4'], label="output voltage")
     pylab.legend()
     pylab.hold(False)
     pylab.grid(True)
@@ -214,12 +214,12 @@ The data can be plotted through matplotlib, for example:
     
     fig = pylab.figure()
     pylab.subplot(211)
-    pylab.semilogx(r['ac']['w'].T, r['ac']['|Vn4|'].T, 'o-')
+    pylab.semilogx(r['ac']['w'], r['ac']['|Vn4|'], 'o-')
     pylab.ylabel('abs(V(n4)) [V]')
     pylab.title(mycircuit.title + " - AC Simulation")
     pylab.subplot(212)
     pylab.grid(True)
-    pylab.semilogx(r['ac']['w'].T, r['ac']['arg(Vn4)'].T, 'o-')
+    pylab.semilogx(r['ac']['w'], r['ac']['arg(Vn4)'], 'o-')
     pylab.xlabel('Angular frequency [rad/s]')
     pylab.ylabel('arg(V(n4)) [rad]')
     fig.savefig('ac_plot.png')
@@ -274,4 +274,3 @@ Minimum attenuation in the stop band (6500 Hz - Inf) is 30.2088 dB
 Notice:
 
  * ~~the inconsistency in AC wrt referring to the frequency as '#w' or 'w'. This is a bug and will be corrected ASAP.~~ Done.
- * You need to transpose the matrices for plotting or matplotlib will misinterpret them.
