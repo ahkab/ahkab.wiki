@@ -31,7 +31,7 @@ First import the modules and create a new circuit:
 import ahkab
 from ahkab import circuit, printing, devices
     
-mycircuit = circuit.circuit(title="Butterworth Example circuit")
+mycircuit = circuit.Circuit(title="Butterworth Example circuit")
 ```
 
 Elements are to be connected to _nodes_. There is one special node, the reference (gnd):
@@ -39,7 +39,7 @@ Elements are to be connected to _nodes_. There is one special node, the referenc
 ```python
 import ahkab
 from ahkab import circuit, printing, devices
-mycircuit = circuit.circuit(title="Butterworth Example circuit")
+mycircuit = circuit.Circuit(title="Butterworth Example circuit")
 
 gnd = mycircuit.get_ground_node()
 ```
@@ -52,7 +52,7 @@ Ordinary nodes can be defined as:
 # setup
 import ahkab
 from ahkab import circuit, printing, devices
-mycircuit = circuit.circuit(title="Butterworth Example circuit")
+mycircuit = circuit.Circuit(title="Butterworth Example circuit")
 # now we can define the nodes
 # 1. using arbitrary strings to describe the nodes
 # eg:
@@ -79,7 +79,7 @@ n2 = mycircuit.create_node("n2")
 mycircuit.add_resistor("R1", n1, n2, 600.)
 # or add the nodes and the resistor directly to the circuit using keyword args:
 # (better double check the node names in big circuits) 
-mycircuit.add_resistor(name="R1", ext_n1="n1", ext_n2="n2", R=600)
+mycircuit.add_resistor("R1", n1="n1", n2="n2", R=600)
 ```
 
 Using the second style, the passives in example 7.4 can be added as:
@@ -91,12 +91,12 @@ mycircuit = circuit.circuit(title="Butterworth Example circuit")
     
 gnd = mycircuit.get_ground_node()
     
-mycircuit.add_resistor(name="R1", ext_n1="n1", ext_n2="n2", R=600)
-mycircuit.add_inductor(name="L1", ext_n1="n2", ext_n2="n3", L=15.24e-3)
-mycircuit.add_capacitor(name="C1", ext_n1="n3", ext_n2=gnd, C=119.37e-9)
-mycircuit.add_inductor(name="L2", ext_n1="n3", ext_n2="n4", L=61.86e-3)
-mycircuit.add_capacitor(name="C2", ext_n1="n4", ext_n2=gnd, C=155.12e-9)
-mycircuit.add_resistor(name="R2", ext_n1="n4", ext_n2=gnd, R=1.2e3)
+mycircuit.add_resistor("R1", n1="n1", n2="n2", value=600)
+mycircuit.add_inductor("L1", n1="n2", n2="n3", value=15.24e-3)
+mycircuit.add_capacitor("C1", n1="n3", n2=gnd, value=119.37e-9)
+mycircuit.add_inductor("L2", n1="n3", n2="n4", value=61.86e-3)
+mycircuit.add_capacitor("C2", n1="n4", n2=gnd, value=155.12e-9)
+mycircuit.add_resistor("R2", n1="n4", n2=gnd, value=1.2e3)
 ```
 
 Next, we want to add the voltage source V1.
@@ -107,13 +107,13 @@ Next, we want to add the voltage source V1.
 
  * Then we add a voltage source named V1 to the circuit, with the time-function we have just built: 
 
-`mycircuit.add_vsource(name="V1", ext_n1="n1", ext_n2=gnd, vdc=5, vac=1, function=voltage_step)`
+`mycircuit.add_vsource("V1", n1="n1", n2=gnd, dc_value=5, ac_value=1, function=voltage_step)`
 
 Putting all together:
 
 ```python
 voltage_step = devices.pulse(v1=0, v2=1, td=500e-9, tr=1e-12, pw=1, tf=1e-12, per=2)
-mycircuit.add_vsource(name="V1", ext_n1="n1", ext_n2=gnd, vdc=5, vac=1, function=voltage_step)
+mycircuit.add_vsource("V1", n1="n1", n2=gnd, dc_value=5, ac_value=1, function=voltage_step)
 ```
 
 We can now check that the circuit is defined as we intended, generating a netlist.
@@ -269,8 +269,3 @@ Minimum attenuation in the stop band (6500 Hz - Inf) is 30.2088 dB
 
 [Download the python file.](https://raw.github.com/wiki/ahkab/ahkab/script.py)
 
-# Known issues
-
-Notice:
-
- * ~~the inconsistency in AC wrt referring to the frequency as '#w' or 'w'. This is a bug and will be corrected ASAP.~~ Done.
