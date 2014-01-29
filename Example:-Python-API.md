@@ -3,7 +3,7 @@
 
 *Simulating The Python Way*: interacting with ahkab inside a Python program gives the user the ability to employ the extreme flexibility and power of Python.
 
-This page gives an (incomplete) example showing how to do it. More can be found in `help(circuit.circuit)`.
+This page gives an (incomplete) example showing how to do it. More can be found in `help(circuit.Circuit)`.
 
 ## Updates
 
@@ -71,7 +71,7 @@ You can use any of these styles:
 # setup, just like before
 import ahkab
 from ahkab import circuit, printing, devices
-mycircuit = circuit.circuit(title="Butterworth Example circuit")
+mycircuit = circuit.Circuit(title="Butterworth Example circuit")
 # first option: define the new nodes and add to the circuit using 
 # positional arguments
 n1 = mycircuit.create_node("n1")
@@ -87,7 +87,7 @@ Using the second style, the passives in example 7.4 can be added as:
 ```python
 import ahkab
 from ahkab import circuit, printing, devices
-mycircuit = circuit.circuit(title="Butterworth Example circuit")
+mycircuit = circuit.Circuit(title="Butterworth Example circuit")
     
 gnd = mycircuit.get_ground_node()
     
