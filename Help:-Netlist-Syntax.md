@@ -46,7 +46,7 @@ Each line in a netlist file falls in one of these categories:
    1. [Transient analysis](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-transient-analysis)
    1. [AC](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-ac)
    1. [Shooting](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-shooting)
-   1. [Symbolic small-signal and Transfer function](https://github.com/ahkab/ahkab/wiki/NetlistSyntax#wiki-symbolic-small-signal-and-transfer-function)
+   1. [Symbolic small-signal and Transfer function](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-symbolic-small-signal-and-transfer-function)
 1. [Other directives](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-other-directives)
    1. [End](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-end)
    1. [Ends](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-ends)
