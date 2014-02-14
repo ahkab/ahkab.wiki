@@ -79,7 +79,7 @@ n2 = mycircuit.create_node("n2")
 mycircuit.add_resistor("R1", n1, n2, 600.)
 # or add the nodes and the resistor directly to the circuit using keyword args:
 # (better double check the node names in big circuits) 
-mycircuit.add_resistor("R1", n1="n1", n2="n2", R=600)
+mycircuit.add_resistor("R1", n1="n1", n2="n2", value=600) 
 ```
 
 Using the second style, the passives in example 7.4 can be added as:
