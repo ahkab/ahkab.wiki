@@ -148,7 +148,7 @@ Next, we run the simulation:
 r = ahkab.run(mycircuit, an_list=[op_analysis, ac_analysis, tran_analysis])
 ```
 
-Save the script to a file and start python in interactive model with:
+Save the script to a file and start python in interactive mode with:
 
 `python -i script.py`
 
