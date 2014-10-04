@@ -1,5 +1,6 @@
+import numpy as np
 import ahkab
-from ahkab import ahkab, circuit, printing, devices
+from ahkab import ahkab, circuit, devices
 
 mycircuit = circuit.Circuit(title="Butterworth Example circuit", filename=None)
 
@@ -15,7 +16,7 @@ mycircuit.add_resistor(name="R2", n1="n4", n2=gnd, value=1.2e3)
 voltage_step = devices.pulse(v1=0, v2=1, td=500e-9, tr=1e-12, pw=1, tf=1e-12, per=2)
 mycircuit.add_vsource("V1", n1="n1", n2=gnd, dc_value=5, ac_value=1, function=voltage_step)
 
-printing.print_circuit(mycircuit)
+print mycircuit
 
 op_analysis = ahkab.new_op()
 ac_analysis = ahkab.new_ac(start=1e3, stop=1e5, points=100)
@@ -40,12 +41,12 @@ fig.savefig('tran_plot.png')
 
 fig = pylab.figure()
 pylab.subplot(211)
-pylab.semilogx(r['ac']['w'], r['ac']['|Vn4|'], 'o-')
+pylab.semilogx(r['ac']['w'], np.abs(r['ac']['Vn4']), 'o-')
 pylab.ylabel('abs(V(n4)) [V]')
 pylab.title(mycircuit.title + " - AC Simulation")
 pylab.subplot(212)
 pylab.grid(True)
-pylab.semilogx(r['ac']['w'], r['ac']['arg(Vn4)'], 'o-')
+pylab.semilogx(r['ac']['w'], np.angle(r['ac']['Vn4']), 'o-')
 pylab.xlabel('Angular frequency [rad/s]')
 pylab.ylabel('arg(V(n4)) [rad]')
 fig.savefig('ac_plot.png')
