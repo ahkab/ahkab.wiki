@@ -1,10 +1,11 @@
 <!-- Name: NetlistSyntax -->
 
-This electronic circuit simulator has a SPICE-like syntax. 
+This electronic circuit simulator has a SPICE-like syntax.
 
-Circuits are described in text files called _netlists_. 
+Circuits are described in text files called _netlists_.
 
 Each line in a netlist file falls in one of these categories:
+
  * The title.
  * A element declaration.
  * A analysis declaration.
@@ -45,7 +46,7 @@ Each line in a netlist file falls in one of these categories:
    1. [DC sweep](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-dc-sweep)
    1. [Transient analysis](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-transient-analysis)
    1. [AC](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-ac)
-   1. [Shooting](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-shooting)
+   1. [Periodic Small Signal](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-periodic-small-signal)
    1. [Symbolic small-signal and Transfer function](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-symbolic-small-signal-and-transfer-function)
 1. [Other directives](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-other-directives)
    1. [End](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-end)
@@ -56,14 +57,20 @@ Each line in a netlist file falls in one of these categories:
    1. [Plot](https://github.com/ahkab/ahkab/wiki/Help:-Netlist-Syntax#wiki-plot)
 
 ## Title
-The title is a special type of comment and it is **always the first line in the file**. *Do not put any other directive here.*
+The title is a special type of comment and it is **always the first line in the file**.
+
+*Do not put any other directive here, it will be silently ignored.*
 
 ## Elements
+
+**General syntax:**
+
 In general, an element is declared with the following general syntax:
 
 `<K><description_string> <n1> <n2> [value] [<option>=<value>] [...] ...`
 
 Where:
+
  * `<K>` is a character, a unique identifier for each type of element (e.g. R for resistor)
  * `<description_string>` is a string without spaces (e.g 1)
  * `<n1>`, a string, is the node of the circuit to which the anode of the element is connected.
@@ -71,10 +78,14 @@ Where:
  * `[value]` if supported, is the 'value' of the element, in mks (e.g. R1 1 0 500k)
  * `<option>=<value>` are the parameters of the element
 
-Nodes may have any label, without spaces, except the _reference_ _node_ which has to be 0.
+**Notes:**
+
+Nodes may have any label, without spaces, except the _reference_ _node_ (GND) which has to be `0`.
 
 ## Linear elements
+
 ### Resistors
+
 **General syntax:**
 
 `R<string> n+ n- <value>`
@@ -89,6 +100,7 @@ RAb_ input output 1e6
 ```
 
 ### Capacitors
+
 **General syntax:**
 
 `C<string> n+ n- <value> [ic=<value>]`
@@ -98,6 +110,7 @@ RAb_ input output 1e6
 * `ic=<value>` is an optional attribute that can be set to provide an initial value for a transient simulation. See also the discussion of the UIC=<value> parameter in TRAN simulations.
 
 **Example:**
+
 ```
 C1 1 0 1u
 Cfeedback out+ in- 1e6
@@ -155,6 +168,7 @@ K1 L1 L2 0.6
 ## Independent sources
 
 ### Voltage source
+
 **General syntax:**
 
 `v<string> n1 n2 [type=vdc vdc=float] [type=vac vac=float] [type=....]`
@@ -175,6 +189,7 @@ Where the third type (if added) is one of:
 The declaration of the time variant part is the same as stated above for voltage sources, except that `vo` becomes `io`, `va` becomes `ia` and so on.
 
 ## Dependent sources
+
 ### Voltage-controlled voltage source (vcvs)
 **General syntax:**
 
@@ -185,6 +200,7 @@ The declaration of the time variant part is the same as stated above for voltage
 * `value` is the proportionality factor, ie: `V(n+) - V(n-) = value*[V(sn+) - V(sn-)]`.
 
 ### Voltage-controlled current source (vccs)
+
 **General syntax:**
 
 `G<string> n+ n- ns+ ns- <value>`
@@ -194,11 +210,24 @@ The declaration of the time variant part is the same as stated above for voltage
 * `value` is the proportionality factor, ie: `I(n+,n-) = value*[V(sn+) - V(sn-)]`.
 
 ## Non-linear elements
+
 The simulator has a few non-linear components built-in. Others may easily be added as external modules.
+
 ### Diode
+
 **General syntax:**
 
 `D<string> N+ N- <model_id> [<AREA=float> <T=float> <IC=float> <OFF=boolean>]`
+
+**Parameters:**
+
+* `N+`: anode.
+* `N-`: cathode.
+* `<model_id>`: the ID of the diode model.
+* `AREA`: The area of the PN junction.
+* `T`: the temperature of operation, if different from the circuit temperature.
+* `IC`: initial condition statement (voltage).
+* `OFF`: Consider the diode to be initially off in transient analyses.
 
 ### MOS Transistor
 
@@ -206,14 +235,16 @@ The simulator has a few non-linear components built-in. Others may easily be add
 
 `M<string> nd ng ns nb <model_id> w=<float> l=<float>`
 
+**Parameters:**
+
 A MOS device declaration requires:
- * `nd`: the drain node
- * `ng`: the gate node
- * `ns`: the source node
- * `nb`: the bulk node
+ * `nd`: the drain node.
+ * `ng`: the gate node.
+ * `ns`: the source node.
+ * `nb`: the bulk node.
  * `model_id`: this is a string that links this device to a `.model` declaration in the netlist. The model is actually responsible of the operation of the device.
- * `w`: gate width, in meters
- * `l`: gate length, in meters
+ * `w`: gate width, in meters.
+ * `l`: gate length, in meters.
 
 ## User-defined elements
 
@@ -221,7 +252,7 @@ A MOS device declaration requires:
 
 `Y<X> <n1> <n2> module=<module_name> type=<type> [<param1>=<value1> ...]`
 
-Ahkab can parse user-defined elements. In order for this to work, you should write a Python module that supplies the element class. The simulator will attempt to load the module `<module_name>` and it will then look for a class named `<type>` within. 
+Ahkab can parse user-defined elements. In order for this to work, you should write a Python module that supplies the element class. The simulator will attempt to load the module `<module_name>` and it will then look for a class named `<type>` within.
 
 See doc(netlist_parser.parse_elem_user_defined) for further information.
 
@@ -246,7 +277,7 @@ All nodes in the subcircuit specification must be connected to a circuit node. T
 
 The EKV model was developed by Matthias Bucher, Christophe Lallement, Christian Enz, Fabien Théodoloz, François Krummenacher at the Electronics Laboratories, Swiss Federal Institute of Technology (EPFL), Lausanne, Switzerland.
 
-It is described here: 
+It is described here:
 2.6 - http://legwww.epfl.ch/ekv/pdf/ekv_v262.pdf
 3.0 - http://www.nsti.org/publications/MSM/2002/pdf/346.pdf
 
@@ -290,18 +321,17 @@ please refer to the SPICE documentation and the `diode.py` file for the others.
 
 ## TANH(x)-shaped switch model
 
+This model implements a voltage-controlled switch where the transition is modeled with a tanh(x) characteristic.
+
 **General syntax:**
 
-There are two possible syntax:
+There are two possible syntaxes:
 
 `.model SW <model_id> VT=<float> VH=<float> RON=<float> ROFF=<float>`
 
 `.model SW <model_id> VON=<float> VOFF=<float> RON=<float> ROFF=<float>`
 
-This model implements a voltage-controlled switch where the transition is modeled with tanh(x).
-
 Hysteresis is supported through the parameter `VH`. When set, the two thresholds become `VT+VH` and `VT-VH` (distance `2*VH`!).
-
 
 When `VON` and `VOFF` are specified instead of `VT` and `VH`, the latter two are set from the former according to the relationships:
 
@@ -321,14 +351,22 @@ When `VON` and `VOFF` are specified instead of `VT` and `VH`, the latter two are
 
 ## Operating point (OP)
 
+This analysis tries to find a DC solution through a pseudo Newthon Rahpson (NR) iteration method.
+
 **General syntax:**
 
-`.op [guess=<ic_label>]`
+`.op [guess=<bool> ic_label=<string>]`
 
-This analysis tries to find a DC solution through a pseudo Newthon Rahpson (NR) iteration method. Notice that a non-linear circuit may have zero, a discrete number or infinite OPs.
+**Parameters:**
 
-Which one is found depends on the circuit and on the initial guess supplied to the method. 
-The program has a built in method that tries to generate a "smart" initial guess to speed up convergence. When that fails, or is disabled from command line (see --help), the initial guess is set to all zeros.
+* `guess`: Set `guess` to `False` to disable the initial guess algorithm.
+* `ic_label`: the ID of an initial condition (IC) to be used to as initial guess. This may be useful for particularly troublesome circuits.
+
+**Notes:**
+
+* A non-linear circuit may have zero, a discrete number or infinite OPs. Which one is found depends on the circuit and on the initial guess supplied to the method.
+
+* The program has an algorithm built in that tries to generate a "smart" initial guess to speed up convergence. When that fails, or is disabled from command line (see --help), the initial guess is set to all zeros.
 
 The user may supply a better guess, if known. This can be done adding a .ic directive somewhere in the netlist file and setting `guess=<ic_label>` where `<ic_label>` matches the .ic's `name=<ic_label>`.
 
@@ -336,108 +374,147 @@ The `t = 0` value is automatically added as dc value to every time-variant indep
 
 ## DC sweep
 
+Performs a DC sweep.
+
 **General syntax:**
 
-`.DC src=<src_name> start=<float> stop=<float> step=<float> type=<linear/log>`
+`.DC src=<string> start=<float> stop=<float> step=<float> [type=<string>]`
 
-Performs a DC sweep (repeated OP analysis with the value of a voltage or current source changing at every iteration).
+**Parameters:**
 
-Parameters:
- * src: the id of the source to be swept (V12, Ibias...). Only independent current and voltage sources.
- * start: start value.
- * stop: stop value.
- * type: either "linear" or "log"
- * step: sets the value of the source from an iteration (k) to the next (k+1):
-   ** if type=log, S(k+1) = S(k) `*` step
-   ** if type=linear, S(k+1) = S(k) + step
+ * `src`: the id of the source to be swept (`V12`, `Ibias` etc...). Only independent current and voltage sources may be specified here.
+ * `start`: start value.
+ * `stop`: stop value.
+ * `type`: select either a linear (`"LIN"`, the default) or logarithmic (`"LOG"`) sweep.
+ * `step`: sets the value of the source from an iteration (k) to the next (k+1):
+   * if `type=log`, S(k+1) = S(k)*step
+   * if `type=linear`, S(k+1) = S(k) + step
 
 ## Transient analysis
 
+Performs a transient analysis.
+
 **General syntax:**
 
-`.TRAN TSTEP=<float> TSTOP=<float> [TSTART=<float>  UIC=0/1/2/3 [IC_LABEL=<string>] METHOD=<string>]`
+`.TRAN tstep=<float> tstop=<float> [tstart=<float> uic=0/1/2/3 [ic_label=<string>] method=<string>]`
 
-Performs a transient analysis from tstart (which defaults to 0) to tstop, using the step provided as initial step and the method specified (if any, otherwise defaults to implicit_euler).
+**Parameters:**
 
-Parameters:
-
+* `tstep`: the initial step, which will never be exceeded. By default, the program will try to adjust it to keep the estimate error within bounds.
+* `tstop`: stop time.
 * `tstart`: the starting point, defaults to zero.
-* `tstep`: this is the initial step. By default, the program will try to adjust it to keep the estimate error within bounds.
-* `tstop`: Stop time.
-* `UIC` (Use Initial Conditions): This is used to specify the state of the circuit at time `t = tstart`.  Available values are `0`, `1`, `2` or `3`.
-  * `uic=0`: all node voltages and currents through v/h/e/sources will be assumed to be zero at `t = tstart`
-  * `uic=1`: the status at `t = tstart is the last result from a OP analysis.
-  * `uic=2`: the status at t=tstart is the last result from a OP analysis on which are set the values of currents through inductors and voltages on capacitors specified in their ic. This is done very roughly, checking is recommended.
-  * `uic=3`: Load a user supplied ic. This requires a `.ic` directive somewhere in the netlist and a `.ic`'s name and `ic_label` must match.
-* method: the integration method to be used in transient analysis. Built-in methods are: `implicit_euler`, `trap`, `gear2`, `gear3`, `gear4`, `gear5` and `gear6`. Defaults to `trap`. May be overridden by the value specified on the command line with the option: ` -t METHOD` or ` --tran-method=METHOD`.
+* `UIC`: a flag meaning Use Initial Conditions. It is used to specify the state of the circuit at time `t = tstart`.  Possible values are `0`, `1`, `2` or `3`, which have the following meanings:
+  * `uic=0`: all node voltages and currents through v/h/e/sources will be assumed to be zero at `t = tstart`. This is the default.
+  * `uic=1`: the status at `t = tstart` is the last result from a previously computed OP analysis.
+  * `uic=2`: the status at `t = tstart` is the last result from a OP analysis, corrected setting the values of currents through inductors and voltages on capacitors specified in their `ic=<float>` parameter. Note that it may not be possible to satisfy all conditions at the same time. Conflicts will result in interpolations. Checking is recommended running the simulator at full verbosity.
+  * `uic=3`: Load a user supplied ic. This requires a `.ic` directive somewhere in the netlist and the `.ic`'s name and `ic_label` must match.
+* `method`: the integration method to be used in the transient analysis. Built-in methods are: `implicit_euler`, `trap`, `gear2`, `gear3`, `gear4`, `gear5` and `gear6`. Defaults to `trap`. May be overridden by the value specified on the command line with the option: ` -t METHOD` or ` --tran-method=METHOD`.
 
-High order methods are slower per iteration, but they often can afford a longer step with comparable error, hence they are actually faster in many cases. 
+**Notes:**
 
-If a transient analysis stops because of a step size too small, use a low order method (ie/trap) and set ` --t-max-nr` to a high value (eg 1000).
+* High order methods are slower per iteration, but they often can afford a longer step with comparable error, hence they are actually faster in many cases.
+
+* If a transient analysis stops because of a step size too small, use a low order method (ie/trap) and set ` --t-max-nr` to a high value (eg 1000).
 
 ## AC
 
+Performs an AC analysis.
+
 **General syntax:**
 
-`.AC start=<float> stop=<float> nsteps=<integer>`
+`.AC start=<float> stop=<float> nsteps=<int> [type=<string>]`
 
-Performs an AC analysis. 
+**Parameters:**
 
-If the circuit is non-linear, a successful Operating Point (OP) is needed to linearize the circuit. 
+ * `start`: the start _angular_ _frequency_ of the sweep,
+ * `stop`: the final angular frequency,
+ * `nsteps`: the number of intervals to be used to discretize the frequency interval,
+ * `type`: an optional flag to select a logarithmic (`"LOG"`, the default) or a linear sweep (`"LIN"`).
 
-The sweep type is by default (and currently unchangeable) logarithmic.
+**Note:**
 
-Parameters:
- * start: the starting _angular_ _frequency_ of the sweep.
- * stop: the final angular frequency
- * nsteps: the number of steps to be executed
+If the circuit is non-linear, a successful Operating Point (OP) is required to linearize the circuit. If none is available, an OP analysis will be initiated.
 
-## Shooting
 
-`.SHOOTING period=n [points=n step=n method=<string> autonomous=bool]`
+## Periodic Steady State
 
-This analysis tries to find the periodic steady state (PSS) solution of the circuit. 
+A PSS analysis tries to determine the periodic steady state (PSS) solution of the circuit.
 
-Parameters:
- * period: the period of the solution. To be specified only in not autonomous circuits (which are somehow clocked).
- * points: How many time points to use to discretize the solution. If step is set, this is automatically computed.
- * step: Time step on the period. If points is set, this is automatically computed.
- * method: the PSS algorithm to be employed. Options are: shooting (default) and brute-force.
- * autonomous: self-explanatory boolean. If set to true, currently the simulator halts, autonomous circuits are not supported.
+**General syntax:**
+
+`.PSS period=n [points=<int> step=<int> method=<string> autonomous=<bool>]`
+
+**Parameters:**
+
+ * `period`: the period of the solution. To be specified only in not autonomous circuits (which are somehow clocked).
+ * `points`: Set the numer of point many time points to use to discretize the solution. If step is set, this is automatically computed.
+ * `step`: Time step on the period. If points is set, this is automatically computed.
+ * `method`: the PSS algorithm to be employed. Options are: `"shooting"` (default) and `"brute-force"`.
+ * `autonomous`: If set to `True` currently the simulator halts, autonomous circuits are not supported.
+
+ **Note:**
+
+ Autonomous circuits are not supported, yet.
+
 
 ## Symbolic small-signal and Transfer function
 
-`.symbolic [tf=<source_name> ac=bool]`
+Performs a small-signal analysis of the circuit, optionally including AC elements and transistors output resistances (slows down the solution).
 
-  * tf: If the source is specified, all results are differentiated with respect to the source value (transfer functions). 
-  * ac: If set to True, capacitors and inductors will be included. Defaults to False.
+**General syntax:**
 
-Performs a small-signal analysis of the circuit, optionally including AC elements (slows down the solution). In the results, the imaginary unit is shown as `I`, the angular frequency as `w`.
+`.symbolic [tf=<source_name> ac=bool r0s=<bool>]`
+
+**Parameters:**
+
+  * `tf`: Specify here the source ID to calculate transfer functions in the Laplace domain, having as input `<source_name>`. If the source is specified, all results are differentiated with respect to the source value.
+  * `ac`: If set to True, capacitors and inductors will be included. Defaults to False to speed up complex circuits.
+  * `r0s`: If set to `True`, the equivalent output resistances of the transistors (r0s = 1/gds) will be taken into account.
 
 Results are printed to stdout.
 
-We rely on the sympy library for symbolic computations. The library is under development and might have trouble (or take a long time) with medium-big netlists. Improvements are on their way.
+**Notes:**
+
+* In the results, the imaginary unit is shown as `I`, the angular frequency as `w`.
+
+* We rely on the excellent sympy library for symbolic computations. The library is under development and might take a long time to solve medium-big netlists. Improvements are on their way, meanwhile: please be patient and specify your circuits smartly to reduce the number of equations.
 
 # Other directives
 
 ## End
 
+Force the parser to stop reading the netlist.
+
+**General syntax:**
+
 `.end`
 
-Force the parser to stop reading the netlist. Everything after this line is disregarded.
+**Note:**
+
+Everything after this line is disregarded.
 
 ## Ends
 
+Marks the end of a subcircuit block.
+
+**General syntax:**
+
 `.ends`
 
-Closes a subcircuit block.
 
 ## Ic
 
+The specification of a state of the circuit.
+
+**General syntax:**
+
 `.ic name=<ic_label> [v(<node>)=<value> i(<element_name>)=<value> ... ]`
 
-This allows the specification of a state of a circuit. Every node voltage or current (through appropriate elements) may be specified. If not set, it will be set to `0`. 
+Every node voltage or current (through appropriate elements) may be specified. If not set, it will be set to `0`.
+
 Notice that setting a inappropriate or inconsistent ic will create convergence problems.
+
+**Note:**
 
 To use a ic in a transient analysis, set '`UIC=3`' and '`IC_LABEL=<ic_label>`'.
 
@@ -451,7 +528,7 @@ Include a file. It's equivalent to copy & paste the contents of the file to the 
 
 `.subckt <subckt_label> [node1 node2 ... ]`
 
-Subcircuits are netlist block that may be called anywhere in the circuit using a subckt call. They can have other subckt calls within - but beware of recursively calling the same subcircuit! 
+Subcircuits are netlist block that may be called anywhere in the circuit using a subckt call. They can have other subckt calls within - but beware of recursively calling the same subcircuit!
 
 They can hold other directives, but the placement of the directive doesn't change its meaning (ie if you add a .op line in the subcircuit or outside of it it's the same).
 
@@ -459,10 +536,17 @@ They can't be nested and have to be ended by a `.ends` directive.
 
 ## Plot
 
-`.plot <simulation_type> [variable1 variable2 ... ]`
+Plot the results! The plot will be saved to a local 'PNG' file.
 
-Parameters:
- * simulation_type: the which simulation will have the data plotted. Currently the available options are tran, shooting and dc.
- * variableN might be:
- ** a voltage, syntax `V(<node>)` or `V(<node2>, <node1>)`, the second will plot the difference of the node voltages. Eg `V(in)` or `V(2,1)`.
- ** a current, syntax `I(<source name>)`, eg. `I(V2)` or `I(Vsupply)`
+`.plot simulation_type=<string> [variable1 variable2 ... ]`
+
+**Parameters:**
+
+ * `simulation_type`:  which simulation from which the data is to be plotted. Currently the available options are `"tran"`, `"pss"`, `"ac"` and `"dc"`.
+ * `variable`**N** might be:
+   * a voltage, syntax `V(<node>)` or `V(<node2>, <node1>)`, where the second will plot the difference of the node voltages `V(<node2>)` and `V(<node1>)`. Eg `V(in)` or `V(2,1)`.
+   * a current, syntax `I(<source name>)`, eg. `I(V2)` or `I(Vsupply)`.
+
+**Note:**
+
+Plotting is possible only if matplotlib is available.
