@@ -8,7 +8,7 @@ My email is available from the [Project Home](http://code.google.com/p/ahkab/). 
 
 ### Programming
  * ~~Sub-circuits support~~
- * Test suite
+ * ~~Test suite~~
  * A proper netlist parser
  * Ability to extract internal parameters from devices (eg. M1.gm)
 
@@ -29,5 +29,5 @@ My email is available from the [Project Home](http://code.google.com/p/ahkab/). 
  * Optimizer (LSQ based)
 
 ### Style
- * Code style: PEP8ify
- * [Proper packaging](http://docs.python.org/dist/dist.html)
+ * ~~Code style: PEP8ify~~
+ * ~~[Proper packaging](http://docs.python.org/dist/dist.html)~~
